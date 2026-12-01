@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'inktex-studio-v7';
+const CACHE_VERSION = 'inktex-studio-v10';
 const APP_SHELL_URLS = [
   './',
   './index.html',
@@ -14,7 +14,7 @@ const CDN_CORE_URLS = [
   'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/mhchem.min.js',
   'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/copy-tex.min.js',
   'https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js',
-  'https://unpkg.com/lucide@1.79.0/dist/umd/lucide.min.js',
+  'https://unpkg.com/lucide@1.84.0/dist/umd/lucide.min.js',
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap'
 ];
 const CACHEABLE_CDN_HOSTS = new Set([

@@ -36,8 +36,8 @@
   <!-- DOMPurify 3.5.0 (XSS Protection — deferred) -->
   <script defer id="dompurifyScript" src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js" crossorigin="anonymous"></script>
 
-  <!-- Lucide Icons 1.79.0 (deferred; Highlight.js, Mermaid, modern-screenshot, html2canvas & jsPDF lazy-load strictly on-demand!) -->
-  <script defer id="lucideScript" src="https://unpkg.com/lucide@1.79.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  <!-- Lucide Icons 1.84.0 (deferred; Highlight.js, Mermaid, modern-screenshot, html2canvas & jsPDF lazy-load strictly on-demand!) -->
+  <script defer id="lucideScript" src="https://unpkg.com/lucide@1.84.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
 
   <style id="inktexCoreStyles">
     :root {
@@ -50,7 +50,19 @@
       --nb-text-color: #1e293b;
       --nb-bold-color: #1850b8;
       --nb-math-color: #1b7a34;
+      --nb-paper-bg: #fdfbf7;
+      --nb-elevated-bg: rgba(120, 96, 62, 0.06);
       --paper-line-step: 34px;
+      --paper-line-stop: 33px;
+      --paper-seyes-sub-step: 8.5px;
+      --paper-seyes-sub-stop: 7.5px;
+      --paper-grid-step: 24px;
+      --paper-grid-stop: 23px;
+      --paper-dot-step: 23px;
+      --paper-line-color: rgba(147, 197, 253, 0.45);
+      --paper-subline-color: rgba(147, 197, 253, 0.25);
+      --paper-seyes-vert-color: rgba(99, 102, 241, 0.16);
+      --paper-margin-color: rgba(239, 68, 68, 0.42);
       /* V2 Matte Obsidian Chrome Tokens */
       --v2-canvas: #0a0b0e;
       --v2-text: #e6e8ee;
@@ -309,8 +321,8 @@
 
     /* 3. Handwritten Notebook */
     .theme-notebook {
-      --bg-surface: #fdfbf7;
-      --bg-elevated: rgba(245, 240, 230, 0.78);
+      --bg-surface: var(--nb-paper-bg);
+      --bg-elevated: var(--nb-elevated-bg);
       --text-main: var(--nb-text-color);
       --text-strong: var(--nb-bold-color);
       --text-heading: var(--nb-title-color);
@@ -330,15 +342,15 @@
     /* Notebook Paper Styles */
     .theme-notebook.reader-card,
     .theme-notebook.paper-lignes.reader-card {
-      background-color: #fdfbf7;
+      background-color: var(--nb-paper-bg);
       background-image:
-        linear-gradient(90deg, transparent 52px, rgba(239, 68, 68, 0.42) 52px, rgba(239, 68, 68, 0.42) 54px, transparent 54px),
+        linear-gradient(90deg, transparent 52px, var(--paper-margin-color) 52px, var(--paper-margin-color) 54px, transparent 54px),
         repeating-linear-gradient(
           to bottom,
           transparent 0px,
-          transparent 33px,
-          rgba(147, 197, 253, 0.45) 33px,
-          rgba(147, 197, 253, 0.45) 34px
+          transparent var(--paper-line-stop),
+          var(--paper-line-color) var(--paper-line-stop),
+          var(--paper-line-color) var(--paper-line-step)
         );
       padding-left: 4.5rem !important;
     }
@@ -348,56 +360,56 @@
         repeating-linear-gradient(
           to bottom,
           transparent 0px,
-          transparent 33px,
-          rgba(147, 197, 253, 0.45) 33px,
-          rgba(147, 197, 253, 0.45) 34px
+          transparent var(--paper-line-stop),
+          var(--paper-line-color) var(--paper-line-stop),
+          var(--paper-line-color) var(--paper-line-step)
         );
       padding-left: 3.5rem !important;
     }
 
     .theme-notebook.paper-seyes.reader-card {
-      background-color: #fdfbf7;
+      background-color: var(--nb-paper-bg);
       background-image:
-        linear-gradient(90deg, transparent 56px, rgba(239, 68, 68, 0.45) 56px, rgba(239, 68, 68, 0.45) 58px, transparent 58px),
-        repeating-linear-gradient(to right, transparent 0px, transparent 31px, rgba(99, 102, 241, 0.16) 31px, rgba(99, 102, 241, 0.16) 32px),
-        repeating-linear-gradient(to bottom, transparent 0px, transparent 7px, rgba(147, 197, 253, 0.25) 7px, rgba(147, 197, 253, 0.25) 8px),
-        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(79, 70, 229, 0.38) 31px, rgba(79, 70, 229, 0.38) 32px);
+        linear-gradient(90deg, transparent 56px, var(--paper-margin-color) 56px, var(--paper-margin-color) 58px, transparent 58px),
+        repeating-linear-gradient(to right, transparent 0px, transparent var(--paper-line-stop), var(--paper-seyes-vert-color) var(--paper-line-stop), var(--paper-seyes-vert-color) var(--paper-line-step)),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent var(--paper-seyes-sub-stop), var(--paper-subline-color) var(--paper-seyes-sub-stop), var(--paper-subline-color) var(--paper-seyes-sub-step)),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent var(--paper-line-stop), var(--paper-line-color) var(--paper-line-stop), var(--paper-line-color) var(--paper-line-step));
       padding-left: 4.75rem !important;
     }
 
     .theme-notebook.paper-seyes.no-red-margin.reader-card {
       background-image:
-        repeating-linear-gradient(to right, transparent 0px, transparent 31px, rgba(99, 102, 241, 0.16) 31px, rgba(99, 102, 241, 0.16) 32px),
-        repeating-linear-gradient(to bottom, transparent 0px, transparent 7px, rgba(147, 197, 253, 0.25) 7px, rgba(147, 197, 253, 0.25) 8px),
-        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(79, 70, 229, 0.38) 31px, rgba(79, 70, 229, 0.38) 32px);
+        repeating-linear-gradient(to right, transparent 0px, transparent var(--paper-line-stop), var(--paper-seyes-vert-color) var(--paper-line-stop), var(--paper-seyes-vert-color) var(--paper-line-step)),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent var(--paper-seyes-sub-stop), var(--paper-subline-color) var(--paper-seyes-sub-stop), var(--paper-subline-color) var(--paper-seyes-sub-step)),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent var(--paper-line-stop), var(--paper-line-color) var(--paper-line-stop), var(--paper-line-color) var(--paper-line-step));
       padding-left: 3.5rem !important;
     }
 
     .theme-notebook.paper-quadrille.reader-card {
-      background-color: #fdfbf7;
+      background-color: var(--nb-paper-bg);
       background-image:
-        repeating-linear-gradient(to right, transparent 0px, transparent 23px, rgba(148, 163, 184, 0.28) 23px, rgba(148, 163, 184, 0.28) 24px),
-        repeating-linear-gradient(to bottom, transparent 0px, transparent 23px, rgba(148, 163, 184, 0.28) 23px, rgba(148, 163, 184, 0.28) 24px);
+        repeating-linear-gradient(to right, transparent 0px, transparent var(--paper-grid-stop), var(--paper-line-color) var(--paper-grid-stop), var(--paper-line-color) var(--paper-grid-step)),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent var(--paper-grid-stop), var(--paper-line-color) var(--paper-grid-stop), var(--paper-line-color) var(--paper-grid-step));
       padding-left: 3.5rem !important;
     }
 
     .theme-notebook.paper-pointille.reader-card {
-      background-color: #fdfbf7;
-      background-image: radial-gradient(rgba(100, 116, 139, 0.38) 1.25px, transparent 1.25px);
-      background-size: 22px 22px;
+      background-color: var(--nb-paper-bg);
+      background-image: radial-gradient(var(--paper-line-color) 1.25px, transparent 1.25px);
+      background-size: var(--paper-dot-step) var(--paper-dot-step);
       padding-left: 3.5rem !important;
     }
 
     .theme-notebook.paper-cornell.reader-card {
-      background-color: #fdfbf7;
+      background-color: var(--nb-paper-bg);
       background-image:
-        linear-gradient(90deg, transparent 175px, rgba(239, 68, 68, 0.48) 175px, rgba(239, 68, 68, 0.48) 177px, transparent 177px),
+        linear-gradient(90deg, transparent 175px, var(--paper-margin-color) 175px, var(--paper-margin-color) 177px, transparent 177px),
         repeating-linear-gradient(
           to bottom,
           transparent 0px,
-          transparent 33px,
-          rgba(147, 197, 253, 0.4) 33px,
-          rgba(147, 197, 253, 0.4) 34px
+          transparent var(--paper-line-stop),
+          var(--paper-line-color) var(--paper-line-stop),
+          var(--paper-line-color) var(--paper-line-step)
         );
       padding-left: 12.25rem !important;
     }
@@ -407,36 +419,36 @@
         repeating-linear-gradient(
           to bottom,
           transparent 0px,
-          transparent 33px,
-          rgba(147, 197, 253, 0.4) 33px,
-          rgba(147, 197, 253, 0.4) 34px
+          transparent var(--paper-line-stop),
+          var(--paper-line-color) var(--paper-line-stop),
+          var(--paper-line-color) var(--paper-line-step)
         );
       padding-left: 3.5rem !important;
     }
 
     .theme-notebook.paper-parchemin.reader-card {
-      background-color: #f8f1dc;
+      background-color: var(--nb-paper-bg);
       background-image:
-        linear-gradient(90deg, transparent 52px, rgba(180, 83, 9, 0.34) 52px, rgba(180, 83, 9, 0.34) 54px, transparent 54px),
+        linear-gradient(90deg, transparent 52px, var(--paper-margin-color) 52px, var(--paper-margin-color) 54px, transparent 54px),
         repeating-linear-gradient(
           to bottom,
           transparent 0px,
-          transparent 33px,
-          rgba(180, 145, 95, 0.28) 33px,
-          rgba(180, 145, 95, 0.28) 34px
+          transparent var(--paper-line-stop),
+          var(--paper-line-color) var(--paper-line-stop),
+          var(--paper-line-color) var(--paper-line-step)
         );
       padding-left: 4.5rem !important;
     }
 
     .theme-notebook.paper-parchemin.no-red-margin.reader-card {
-      background-color: #f8f1dc;
+      background-color: var(--nb-paper-bg);
       background-image:
         repeating-linear-gradient(
           to bottom,
           transparent 0px,
-          transparent 33px,
-          rgba(180, 145, 95, 0.28) 33px,
-          rgba(180, 145, 95, 0.28) 34px
+          transparent var(--paper-line-stop),
+          var(--paper-line-color) var(--paper-line-stop),
+          var(--paper-line-color) var(--paper-line-step)
         );
       padding-left: 3.5rem !important;
     }
@@ -471,7 +483,6 @@
       flex-direction: column;
       justify-content: space-between;
       pointer-events: none;
-      z-index: 2;
     }
     .spiral-hole {
       width: 15px;
@@ -497,7 +508,6 @@
       font-size: 0.88em;
       line-height: 1.4;
       position: relative;
-      z-index: 5;
     }
     .theme-notebook.with-stamp .notebook-meta-stamp {
       display: flex;
@@ -520,7 +530,7 @@
       background: transparent;
       border: 0;
       border-bottom: 1px dotted rgba(100, 116, 139, 0.45);
-      color: #1e293b;
+      color: var(--nb-text-color);
       font-family: var(--nb-font);
       font-size: 1em;
       font-weight: 600;
@@ -545,7 +555,6 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: 1;
       background-image: repeating-linear-gradient(
         to bottom,
         transparent 0px,
@@ -557,11 +566,6 @@
 
     /* Snap-to-lines mode for lined & Seyès paper */
     .theme-notebook.snap-lines {
-      --paper-line-step: 34px;
-      line-height: var(--paper-line-step) !important;
-    }
-    .theme-notebook.snap-lines.paper-seyes {
-      --paper-line-step: 32px;
       line-height: var(--paper-line-step) !important;
     }
     .theme-notebook.snap-lines .reader-content p,
@@ -798,6 +802,9 @@
       left: 50%;
       transform: translate3d(-50%, 8px, 0) scale(0.98);
       width: min(94vw, 760px);
+      max-height: min(72vh, 540px);
+      max-height: min(72dvh, 540px);
+      overflow-y: auto;
       background: rgba(18, 20, 26, 0.97);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
@@ -808,6 +815,21 @@
       visibility: hidden;
       pointer-events: none;
       transition: transform 200ms var(--v2-ease), opacity 170ms ease, visibility 200ms ease;
+    }
+    .nb-comfort-sliders-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+    @media (min-width: 640px) {
+      .nb-comfort-sliders-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .nb-comfort-preset-btn[aria-pressed="true"] {
+      background-color: rgba(56, 189, 248, 0.16) !important;
+      color: #7dd3fc !important;
+      border-color: rgba(56, 189, 248, 0.38) !important;
     }
     #nbStyleDrawer.drawer-open {
       transform: translate3d(-50%, 0, 0) scale(1);
@@ -1225,12 +1247,12 @@
       background-color: var(--table-row-alt);
     }
     .theme-notebook .inktex-table-wrap {
-      border: 2px solid #1850b8;
+      border: 2px solid var(--nb-bold-color);
       border-radius: 0.45rem;
-      background-color: rgba(255, 255, 255, 0.45);
+      background-color: var(--nb-elevated-bg);
     }
     .theme-notebook .inktex-table th {
-      border-bottom: 2px solid #1850b8;
+      border-bottom: 2px solid var(--nb-bold-color);
       color: var(--nb-title-color);
     }
 
@@ -1485,6 +1507,10 @@
     .inktex-img-wrap:not([data-img-autosize="true"]) > img.inktex-img {
       width: 100%;
     }
+    .inktex-img-wrap[data-img-stretched="true"] > img.inktex-img {
+      width: 100%;
+      object-fit: fill;
+    }
     .inktex-img-wrap[data-img-autosize="true"] > img.inktex-img {
       width: auto;
       max-width: 100%;
@@ -1505,7 +1531,12 @@
       background-color: transparent;
     }
     .theme-dark .inktex-img-wrap[data-img-blend="paper"] {
-      mix-blend-mode: normal;
+      mix-blend-mode: screen;
+      background-color: transparent;
+    }
+    .theme-dark .inktex-img-wrap[data-img-blend="paper"] > img.inktex-img {
+      filter: invert(0.92) hue-rotate(180deg);
+      background-color: transparent;
     }
 
     #freeImageLayer {
@@ -1610,6 +1641,10 @@
       touch-action: none;
       -webkit-user-select: none;
       user-select: none;
+      transition: opacity 120ms ease;
+    }
+    .inktex-img-wrap.inktex-img-dragging > .inktex-img-handle {
+      opacity: 0;
     }
     .inktex-img-handle::after {
       content: "";
@@ -1620,6 +1655,28 @@
     .inktex-img-handle[data-corner="ne"] { top: -6.5px; right: -6.5px; cursor: nesw-resize; }
     .inktex-img-handle[data-corner="sw"] { bottom: -6.5px; left: -6.5px; cursor: nesw-resize; }
     .inktex-img-handle[data-corner="se"] { bottom: -6.5px; right: -6.5px; cursor: nwse-resize; }
+    .inktex-img-handle[data-edge="n"],
+    .inktex-img-handle[data-edge="s"] {
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 7px;
+      border-radius: 9999px;
+      cursor: ns-resize;
+    }
+    .inktex-img-handle[data-edge="n"] { top: -4px; }
+    .inktex-img-handle[data-edge="s"] { bottom: -4px; }
+    .inktex-img-handle[data-edge="e"],
+    .inktex-img-handle[data-edge="w"] {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 24px;
+      border-radius: 9999px;
+      cursor: ew-resize;
+    }
+    .inktex-img-handle[data-edge="w"] { left: -4px; }
+    .inktex-img-handle[data-edge="e"] { right: -4px; }
 
     /* Floating Image Toolbar */
     #imageFloatingToolbar {
@@ -1663,6 +1720,20 @@
       .inktex-img-handle[data-corner="ne"] { top: -7.5px; right: -7.5px; }
       .inktex-img-handle[data-corner="sw"] { bottom: -7.5px; left: -7.5px; }
       .inktex-img-handle[data-corner="se"] { bottom: -7.5px; right: -7.5px; }
+      .inktex-img-handle[data-edge="n"],
+      .inktex-img-handle[data-edge="s"] {
+        width: 28px;
+        height: 9px;
+      }
+      .inktex-img-handle[data-edge="n"] { top: -5px; }
+      .inktex-img-handle[data-edge="s"] { bottom: -5px; }
+      .inktex-img-handle[data-edge="e"],
+      .inktex-img-handle[data-edge="w"] {
+        width: 9px;
+        height: 28px;
+      }
+      .inktex-img-handle[data-edge="w"] { left: -5px; }
+      .inktex-img-handle[data-edge="e"] { right: -5px; }
       .inktex-crop-handle[data-crop-handle="nw"],
       .inktex-crop-handle[data-crop-handle="ne"],
       .inktex-crop-handle[data-crop-handle="sw"],
@@ -2045,28 +2116,28 @@
       .theme-notebook.reader-card,
       .theme-notebook.paper-lignes.reader-card {
         background-image:
-          linear-gradient(90deg, transparent 44px, rgba(239, 68, 68, 0.42) 44px, rgba(239, 68, 68, 0.42) 46px, transparent 46px),
-          repeating-linear-gradient(to bottom, transparent 0px, transparent 33px, rgba(147, 197, 253, 0.45) 33px, rgba(147, 197, 253, 0.45) 34px);
+          linear-gradient(90deg, transparent 44px, var(--paper-margin-color) 44px, var(--paper-margin-color) 46px, transparent 46px),
+          repeating-linear-gradient(to bottom, transparent 0px, transparent var(--paper-line-stop), var(--paper-line-color) var(--paper-line-stop), var(--paper-line-color) var(--paper-line-step));
         padding-left: 3.75rem !important;
       }
       .theme-notebook.paper-parchemin.reader-card {
         background-image:
-          linear-gradient(90deg, transparent 44px, rgba(180, 83, 9, 0.34) 44px, rgba(180, 83, 9, 0.34) 46px, transparent 46px),
-          repeating-linear-gradient(to bottom, transparent 0px, transparent 33px, rgba(180, 145, 95, 0.28) 33px, rgba(180, 145, 95, 0.28) 34px);
+          linear-gradient(90deg, transparent 44px, var(--paper-margin-color) 44px, var(--paper-margin-color) 46px, transparent 46px),
+          repeating-linear-gradient(to bottom, transparent 0px, transparent var(--paper-line-stop), var(--paper-line-color) var(--paper-line-stop), var(--paper-line-color) var(--paper-line-step));
         padding-left: 3.75rem !important;
       }
       .theme-notebook.paper-seyes.reader-card {
         background-image:
-          linear-gradient(90deg, transparent 46px, rgba(239, 68, 68, 0.45) 46px, rgba(239, 68, 68, 0.45) 48px, transparent 48px),
-          repeating-linear-gradient(to right, transparent 0px, transparent 31px, rgba(99, 102, 241, 0.16) 31px, rgba(99, 102, 241, 0.16) 32px),
-          repeating-linear-gradient(to bottom, transparent 0px, transparent 7px, rgba(147, 197, 253, 0.25) 7px, rgba(147, 197, 253, 0.25) 8px),
-          repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(79, 70, 229, 0.38) 31px, rgba(79, 70, 229, 0.38) 32px);
+          linear-gradient(90deg, transparent 46px, var(--paper-margin-color) 46px, var(--paper-margin-color) 48px, transparent 48px),
+          repeating-linear-gradient(to right, transparent 0px, transparent var(--paper-line-stop), var(--paper-seyes-vert-color) var(--paper-line-stop), var(--paper-seyes-vert-color) var(--paper-line-step)),
+          repeating-linear-gradient(to bottom, transparent 0px, transparent var(--paper-seyes-sub-stop), var(--paper-subline-color) var(--paper-seyes-sub-stop), var(--paper-subline-color) var(--paper-seyes-sub-step)),
+          repeating-linear-gradient(to bottom, transparent 0px, transparent var(--paper-line-stop), var(--paper-line-color) var(--paper-line-stop), var(--paper-line-color) var(--paper-line-step));
         padding-left: 3.85rem !important;
       }
       .theme-notebook.paper-cornell.reader-card {
         background-image:
-          linear-gradient(90deg, transparent 120px, rgba(239, 68, 68, 0.48) 120px, rgba(239, 68, 68, 0.48) 122px, transparent 122px),
-          repeating-linear-gradient(to bottom, transparent 0px, transparent 33px, rgba(147, 197, 253, 0.4) 33px, rgba(147, 197, 253, 0.4) 34px);
+          linear-gradient(90deg, transparent 120px, var(--paper-margin-color) 120px, var(--paper-margin-color) 122px, transparent 122px),
+          repeating-linear-gradient(to bottom, transparent 0px, transparent var(--paper-line-stop), var(--paper-line-color) var(--paper-line-stop), var(--paper-line-color) var(--paper-line-step));
         padding-left: 8.75rem !important;
       }
       .theme-notebook[class*="paper-"].no-red-margin.reader-card,
@@ -2096,28 +2167,28 @@
       .theme-notebook.reader-card,
       .theme-notebook.paper-lignes.reader-card {
         background-image:
-          linear-gradient(90deg, transparent 34px, rgba(239, 68, 68, 0.42) 34px, rgba(239, 68, 68, 0.42) 36px, transparent 36px),
-          repeating-linear-gradient(to bottom, transparent 0px, transparent 33px, rgba(147, 197, 253, 0.42) 33px, rgba(147, 197, 253, 0.42) 34px);
+          linear-gradient(90deg, transparent 34px, var(--paper-margin-color) 34px, var(--paper-margin-color) 36px, transparent 36px),
+          repeating-linear-gradient(to bottom, transparent 0px, transparent var(--paper-line-stop), var(--paper-line-color) var(--paper-line-stop), var(--paper-line-color) var(--paper-line-step));
         padding-left: 2.75rem !important;
       }
       .theme-notebook.paper-parchemin.reader-card {
         background-image:
-          linear-gradient(90deg, transparent 34px, rgba(180, 83, 9, 0.34) 34px, rgba(180, 83, 9, 0.34) 36px, transparent 36px),
-          repeating-linear-gradient(to bottom, transparent 0px, transparent 33px, rgba(180, 145, 95, 0.28) 33px, rgba(180, 145, 95, 0.28) 34px);
+          linear-gradient(90deg, transparent 34px, var(--paper-margin-color) 34px, var(--paper-margin-color) 36px, transparent 36px),
+          repeating-linear-gradient(to bottom, transparent 0px, transparent var(--paper-line-stop), var(--paper-line-color) var(--paper-line-stop), var(--paper-line-color) var(--paper-line-step));
         padding-left: 2.75rem !important;
       }
       .theme-notebook.paper-seyes.reader-card {
         background-image:
-          linear-gradient(90deg, transparent 35px, rgba(239, 68, 68, 0.45) 35px, rgba(239, 68, 68, 0.45) 37px, transparent 37px),
-          repeating-linear-gradient(to right, transparent 0px, transparent 31px, rgba(99, 102, 241, 0.16) 31px, rgba(99, 102, 241, 0.16) 32px),
-          repeating-linear-gradient(to bottom, transparent 0px, transparent 7px, rgba(147, 197, 253, 0.25) 7px, rgba(147, 197, 253, 0.25) 8px),
-          repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(79, 70, 229, 0.38) 31px, rgba(79, 70, 229, 0.38) 32px);
+          linear-gradient(90deg, transparent 35px, var(--paper-margin-color) 35px, var(--paper-margin-color) 37px, transparent 37px),
+          repeating-linear-gradient(to right, transparent 0px, transparent var(--paper-line-stop), var(--paper-seyes-vert-color) var(--paper-line-stop), var(--paper-seyes-vert-color) var(--paper-line-step)),
+          repeating-linear-gradient(to bottom, transparent 0px, transparent var(--paper-seyes-sub-stop), var(--paper-subline-color) var(--paper-seyes-sub-stop), var(--paper-subline-color) var(--paper-seyes-sub-step)),
+          repeating-linear-gradient(to bottom, transparent 0px, transparent var(--paper-line-stop), var(--paper-line-color) var(--paper-line-stop), var(--paper-line-color) var(--paper-line-step));
         padding-left: 2.85rem !important;
       }
       .theme-notebook.paper-cornell.reader-card {
         background-image:
-          linear-gradient(90deg, transparent 80px, rgba(239, 68, 68, 0.48) 80px, rgba(239, 68, 68, 0.48) 82px, transparent 82px),
-          repeating-linear-gradient(to bottom, transparent 0px, transparent 33px, rgba(147, 197, 253, 0.4) 33px, rgba(147, 197, 253, 0.4) 34px);
+          linear-gradient(90deg, transparent 80px, var(--paper-margin-color) 80px, var(--paper-margin-color) 82px, transparent 82px),
+          repeating-linear-gradient(to bottom, transparent 0px, transparent var(--paper-line-stop), var(--paper-line-color) var(--paper-line-stop), var(--paper-line-color) var(--paper-line-step));
         padding-left: 5.75rem !important;
       }
       .theme-notebook[class*="paper-"].no-red-margin.reader-card,
@@ -2295,6 +2366,12 @@
         --table-row-alt: #f8fafc !important;
         background-color: #ffffff !important;
         color: #1e293b !important;
+      }
+      .reader-card.theme-dark .inktex-img-wrap[data-img-blend="paper"] {
+        mix-blend-mode: multiply !important;
+      }
+      .reader-card.theme-dark .inktex-img-wrap[data-img-blend="paper"] > img.inktex-img {
+        filter: none !important;
       }
       .reader-card.theme-dark .callout-clinical .inktex-callout-title { color: #dc2626 !important; }
       .reader-card.theme-dark .callout-def .inktex-callout-title { color: #1d4ed8 !important; }
@@ -2667,6 +2744,48 @@
             </div>
           </div>
         </div>
+
+        <!-- Confort Visuel, Espacement & Opacité des lignes -->
+        <div class="pt-2.5 border-t border-white/[0.065] space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-medium text-[#8b91a0] flex items-center gap-1.5">
+              <i data-lucide="sun-moon" class="w-3.5 h-3.5 text-sky-400" aria-hidden="true"></i>
+              <span>Confort visuel</span>
+            </span>
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Préréglages de confort visuel">
+              <button type="button" data-comfort-preset="standard" aria-pressed="true" class="nb-comfort-preset-btn v2-surface-btn !min-h-[28px] !py-1 !px-2.5 text-[11px]">Standard</button>
+              <button type="button" data-comfort-preset="doux" aria-pressed="false" class="nb-comfort-preset-btn v2-surface-btn !min-h-[28px] !py-1 !px-2.5 text-[11px]">Doux</button>
+              <button type="button" data-comfort-preset="nuit" aria-pressed="false" class="nb-comfort-preset-btn v2-surface-btn !min-h-[28px] !py-1 !px-2.5 text-[11px]">Lecture nuit</button>
+              <button type="button" id="btnResetNbPaperStyle" class="v2-surface-btn !min-h-[28px] !py-1 !px-2.5 text-[11px]" title="Réinitialiser espacement, opacité et contraste">Réinitialiser</button>
+            </div>
+          </div>
+
+          <div class="nb-comfort-sliders-grid">
+            <div class="bg-[#0e1016] px-2.5 py-2 rounded-xl border border-white/[0.06] space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <label for="nbLineSpacingSlider" class="font-medium text-[#a9b0be]">Espacement papier</label>
+                <span id="nbLineSpacingLabel" class="font-mono tabular-nums text-sky-300">34px</span>
+              </div>
+              <input id="nbLineSpacingSlider" type="range" min="24" max="44" step="2" value="34" class="w-full accent-sky-400 cursor-pointer" />
+            </div>
+
+            <div class="bg-[#0e1016] px-2.5 py-2 rounded-xl border border-white/[0.06] space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <label for="nbLineOpacitySlider" class="font-medium text-[#a9b0be]">Opacité des lignes</label>
+                <span id="nbLineOpacityLabel" class="font-mono tabular-nums text-sky-300">100%</span>
+              </div>
+              <input id="nbLineOpacitySlider" type="range" min="15" max="100" step="1" value="100" class="w-full accent-sky-400 cursor-pointer" />
+            </div>
+
+            <div class="bg-[#0e1016] px-2.5 py-2 rounded-xl border border-white/[0.06] space-y-1.5">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <label for="nbInkContrastSlider" class="font-medium text-[#a9b0be]">Contraste de l’encre</label>
+                <span id="nbInkContrastLabel" class="font-mono tabular-nums text-sky-300">100%</span>
+              </div>
+              <input id="nbInkContrastSlider" type="range" min="55" max="100" step="1" value="100" class="w-full accent-sky-400 cursor-pointer" />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2911,9 +3030,9 @@
             <i data-lucide="link-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
           </button>
 
-          <label class="v2-icon-btn !px-1.5 focus-within:ring-2 focus-within:ring-sky-400" title="Importer un fichier (.md, .tex, .txt) ou une image (.png, .jpg, .webp, .gif)">
+          <label class="v2-icon-btn !px-1.5 focus-within:ring-2 focus-within:ring-sky-400" title="Importer un fichier (.md, .tex, .txt) ou des images (.png, .jpg, .webp, .gif)">
             <i data-lucide="file-up" class="w-3.5 h-3.5" aria-hidden="true"></i>
-            <input id="fileImportInput" type="file" aria-label="Importer un fichier Markdown, LaTeX, texte ou image" accept=".md,.markdown,.tex,.txt,image/png,image/jpeg,image/webp,image/gif" class="sr-only" />
+            <input id="fileImportInput" type="file" multiple aria-label="Importer un fichier Markdown, LaTeX, texte ou des images" accept=".md,.markdown,.tex,.txt,image/png,image/jpeg,image/webp,image/gif" class="sr-only" />
           </label>
 
           <button id="btnPasteClipboard" type="button" aria-label="Coller depuis le presse-papier" class="v2-icon-btn !px-1.5" title="Coller depuis le presse-papier">
@@ -3090,7 +3209,7 @@
           </div>
         </div>
 
-        <article id="readerOutput" class="reader-content relative z-10 w-full"></article>
+        <article id="readerOutput" class="reader-content relative w-full"></article>
 
         <!-- Free-Positioned GoodNotes-style Images Layer (relative to #readerCard) -->
         <div id="freeImageLayer" class="inktex-free-layer" aria-label="Images en placement libre"></div>
@@ -3493,7 +3612,7 @@
           <i data-lucide="crop" class="w-3.5 h-3.5 text-sky-400" aria-hidden="true"></i>
           <span>Recadrer</span>
         </button>
-        <button type="button" id="btnImgPaperBlend" aria-pressed="false" class="inktex-img-tb-btn word-btn !px-1.5 !min-h-[26px]" title="Fond papier : rend le fond blanc transparent sur le cahier">
+        <button type="button" id="btnImgPaperBlend" aria-pressed="false" class="inktex-img-tb-btn word-btn !px-1.5 !min-h-[26px]" title="Fond papier : fond blanc transparent en modes Cahier, Clair et Dark">
           <i data-lucide="layers" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>Fond papier</span>
         </button>
@@ -3504,6 +3623,14 @@
         <button type="button" id="btnImgCaption" aria-pressed="false" class="inktex-img-tb-btn word-btn !px-1.5 !min-h-[26px]" title="Afficher ou masquer la légende sous l'image">
           <i data-lucide="type" class="w-3.5 h-3.5" aria-hidden="true"></i>
           <span>Légende</span>
+        </button>
+        <button type="button" id="btnImgStretchMode" aria-pressed="false" class="inktex-img-tb-btn word-btn !px-1.5 !min-h-[26px]" title="Basculer redimensionnement proportionnel / étirement libre des coins (ou maintenir Maj)">
+          <i data-lucide="maximize-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span id="imgStretchModeLabel" class="hidden sm:inline">Proportionnel</span>
+        </button>
+        <button type="button" id="btnImgResetStretch" aria-label="Rétablir les proportions d'origine" class="hidden inktex-img-tb-btn word-btn !px-1.5 !min-h-[26px] text-sky-300" title="Rétablir les proportions d'origine">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span class="hidden sm:inline">1:1</span>
         </button>
         <span id="imgWidthBadge" class="text-[10.5px] font-mono tabular-nums text-[#949bad] px-1">Auto</span>
       </div>
@@ -3702,10 +3829,17 @@
     let currentTheme = 'theme-dark';
     let noRedMargin = false;
     let snapLinesEnabled = false;
+    let paperLineStep = 34;
+    let paperLineOpacity = 100;
+    let inkContrast = 100;
+    let paperComfortPreset = 'standard';
+    let paperTintMode = 'standard';
+    const nbRawRoleColors = { title: '#c92a2a', text: '#1e293b', bold: '#1850b8', math: '#1b7a34' };
     let ficheTwoColEnabled = false;
     let isViewingSharedNote = false;
     let syncScrollEnabled = false;
     let activeRecallMode = false;
+    let hadActiveRecallAttributes = false;
 
     const STORAGE_KEY = 'inktex_studio_autosave_v2';
     const PLUGINS_STORAGE_KEY = 'inktex_studio_plugins_v3';
@@ -3801,7 +3935,7 @@ flowchart TD
       {
         id: 'code-highlight',
         name: 'Coloration Code + Copie',
-        version: '11.9',
+        version: '11.12',
         category: 'Développement',
         icon: 'code-2',
         description: 'Coloration syntaxique Highlight.js sur les blocs ```lang avec bouton Copier en 1 clic.',
@@ -4007,6 +4141,7 @@ flowchart TD
         if (ok) {
           if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(() => {
+              if (typeof _fontsReadyCount !== 'undefined') _fontsReadyCount++;
               if (typeof scheduleInlineMathConstrain === 'function') scheduleInlineMathConstrain();
             }).catch(() => {});
           }
@@ -4018,8 +4153,8 @@ flowchart TD
 
     const ensureMermaid = () => loadScriptOnce('mermaid', 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js', () => !!window.mermaid);
     const ensureHighlightJs = () => Promise.all([
-      loadStylesheetOnce('hljs-css', 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css'),
-      loadScriptOnce('hljs-js', 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js', () => !!window.hljs)
+      loadStylesheetOnce('hljs-css', 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/atom-one-dark.min.css'),
+      loadScriptOnce('hljs-js', 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js', () => !!window.hljs)
     ]);
     const ensureModernScreenshot = () => loadScriptOnce('modern-screenshot', 'https://cdn.jsdelivr.net/npm/modern-screenshot@4.7.0/dist/index.js', () => !!(window.modernScreenshot && typeof window.modernScreenshot.domToCanvas === 'function'));
     const ensureHtml2Canvas = () => loadScriptOnce('html2canvas', 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', () => !!window.html2canvas);
@@ -4034,7 +4169,7 @@ flowchart TD
       } catch (e) {}
       return null;
     };
-    const ensureJsPdf = () => loadScriptOnce('jspdf', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', () => !!window.jspdf);
+    const ensureJsPdf = () => loadScriptOnce('jspdf', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js', () => !!window.jspdf);
     const warmExportLibraries = () => {
       ensureModernScreenshot().catch(() => { ensureHtml2Canvas().catch(() => {}); });
       ensureJsPdf().catch(() => {});
@@ -4222,7 +4357,52 @@ flowchart TD
     });
 
     // Active Selection State Reflection in Floating Cahier Dock
+    const DOCK_BOLD_SEL_RE = /\*\*[^*]+\*\*/;
+    const DOCK_ITALIC_SEL_RE = /\*[^*\n]+\*/;
+    const DOCK_STRIKE_PROBE_RE = /~~[^~]+~~/;
+    const DOCK_ALIGN_PREFIX_RE = /^\s*(?:[-*•]\s+|\d+\.\s+)?\{align:(left|center|right)\}/i;
     let dockSyncRaf = null;
+    let _dockSyncBtnCache = null;
+    let _lastDockSyncSig = { s: -1, e: -1, len: -1, line: '' };
+
+    function countSubstr(str, sub) {
+      if (!str || !sub) return 0;
+      let count = 0;
+      let pos = 0;
+      const step = sub.length;
+      while ((pos = str.indexOf(sub, pos)) !== -1) {
+        count++;
+        pos += step;
+      }
+      return count;
+    }
+
+    function getDockSyncButtons() {
+      if (_dockSyncBtnCache || !notebookCustomBar) return _dockSyncBtnCache;
+      _dockSyncBtnCache = {
+        wordBtns: Array.from(notebookCustomBar.querySelectorAll('.word-action-btn[data-word-action]')).map(btn => ({
+          btn,
+          act: btn.getAttribute('data-word-action') || ''
+        })),
+        alignBtns: Array.from(notebookCustomBar.querySelectorAll('.align-btn[data-align]')).map(btn => ({
+          btn,
+          align: btn.getAttribute('data-align') || ''
+        })),
+        phraseBtns: Array.from(notebookCustomBar.querySelectorAll('.phrase-tag-btn[data-tag]')).map(btn => {
+          const rawTag = btn.getAttribute('data-tag') || '';
+          const lowerTag = rawTag.toLowerCase();
+          return {
+            btn,
+            tag: lowerTag,
+            openTok: `{${lowerTag}}`,
+            closeTok: `{/${lowerTag}}`,
+            isPenStyle: btn.classList.contains('nb-pen-dot') || btn.classList.contains('nb-hl-chip')
+          };
+        })
+      };
+      return _dockSyncBtnCache;
+    }
+
     function scheduleDockActiveSync() {
       if (dockSyncRaf || currentTheme !== 'theme-notebook') return;
       dockSyncRaf = requestAnimationFrame(() => {
@@ -4243,6 +4423,15 @@ flowchart TD
       const nextNl = val.indexOf('\n', e);
       const lineEnd = nextNl === -1 ? val.length : nextNl;
       const lineText = val.slice(lineStart, lineEnd);
+
+      if (s === _lastDockSyncSig.s && e === _lastDockSyncSig.e && val.length === _lastDockSyncSig.len && lineText === _lastDockSyncSig.line) {
+        return;
+      }
+      _lastDockSyncSig.s = s;
+      _lastDockSyncSig.e = e;
+      _lastDockSyncSig.len = val.length;
+      _lastDockSyncSig.line = lineText;
+
       const localStart = Math.max(0, s - lineStart);
       const localEnd = Math.max(localStart, e - lineStart);
       const before = lineText.slice(0, localStart);
@@ -4250,44 +4439,48 @@ flowchart TD
       const after = lineText.slice(localEnd);
       const probe = `${before.slice(-36)}${selected}${after.slice(0, 36)}`;
 
-      const isWrappedTag = (tag) => {
-        const openRe = new RegExp(`\\{${tag}\\}`, 'i');
-        const closeRe = new RegExp(`\\{\\/${tag}\\}`, 'i');
-        if (openRe.test(selected) && closeRe.test(selected)) return true;
-        const lastOpen = before.toLowerCase().lastIndexOf(`{${tag}}`);
-        const lastClose = before.toLowerCase().lastIndexOf(`{/${tag}}`);
-        return lastOpen !== -1 && lastOpen > lastClose && after.toLowerCase().includes(`{/${tag}}`);
+      const selectedLower = selected.toLowerCase();
+      const beforeLower = before.toLowerCase();
+      const afterLower = after.toLowerCase();
+      const hasBraces = lineText.includes('{');
+
+      const isWrappedTag = (openTok, closeTok) => {
+        if (!hasBraces) return false;
+        if (selectedLower.includes(openTok) && selectedLower.includes(closeTok)) return true;
+        const lastOpen = beforeLower.lastIndexOf(openTok);
+        if (lastOpen === -1) return false;
+        const lastClose = beforeLower.lastIndexOf(closeTok);
+        return lastOpen > lastClose && afterLower.includes(closeTok);
       };
 
-      const isBold = /\*\*[^*]+\*\*/.test(selected) || ((before.match(/\*\*/g) || []).length % 2 === 1 && after.includes('**'));
-      const strippedBoldSel = selected.replace(/\*\*/g, '');
-      const strippedBoldBefore = before.replace(/\*\*/g, '');
-      const strippedBoldAfter = after.replace(/\*\*/g, '');
-      const isItalic = /\*[^*\n]+\*/.test(strippedBoldSel) || ((strippedBoldBefore.match(/\*/g) || []).length % 2 === 1 && strippedBoldAfter.includes('*'));
-      const isUnderline = isWrappedTag('underline');
-      const isStrike = isWrappedTag('strike') || /~~[^~]+~~/.test(probe);
+      const isBold = DOCK_BOLD_SEL_RE.test(selected) || (countSubstr(before, '**') % 2 === 1 && after.includes('**'));
+      const strippedBoldSel = selected.includes('**') ? selected.replace(/\*\*/g, '') : selected;
+      const strippedBoldBefore = before.includes('**') ? before.replace(/\*\*/g, '') : before;
+      const strippedBoldAfter = after.includes('**') ? after.replace(/\*\*/g, '') : after;
+      const isItalic = DOCK_ITALIC_SEL_RE.test(strippedBoldSel) || (countSubstr(strippedBoldBefore, '*') % 2 === 1 && strippedBoldAfter.includes('*'));
+      const isUnderline = isWrappedTag('{underline}', '{/underline}');
+      const isStrike = isWrappedTag('{strike}', '{/strike}') || DOCK_STRIKE_PROBE_RE.test(probe);
 
       const wordMap = { bold: isBold, italic: isItalic, underline: isUnderline, strike: isStrike };
-      notebookCustomBar.querySelectorAll('.word-action-btn[data-word-action]').forEach(btn => {
-        const act = btn.getAttribute('data-word-action');
-        btn.classList.toggle('v2-btn-active', !!wordMap[act]);
-      });
+      const cache = getDockSyncButtons();
+      if (!cache) return;
+      for (let i = 0; i < cache.wordBtns.length; i++) {
+        const item = cache.wordBtns[i];
+        item.btn.classList.toggle('v2-btn-active', !!wordMap[item.act]);
+      }
 
-      const alignMatch = lineText.match(/^\s*(?:[-*•]\s+|\d+\.\s+)?\{align:(left|center|right)\}/i);
+      const alignMatch = lineText.match(DOCK_ALIGN_PREFIX_RE);
       const activeAlign = alignMatch ? alignMatch[1].toLowerCase() : '';
-      notebookCustomBar.querySelectorAll('.align-btn[data-align]').forEach(btn => {
-        btn.classList.toggle('v2-btn-active', btn.getAttribute('data-align') === activeAlign);
-      });
+      for (let i = 0; i < cache.alignBtns.length; i++) {
+        const item = cache.alignBtns[i];
+        item.btn.classList.toggle('v2-btn-active', item.align === activeAlign);
+      }
 
-      notebookCustomBar.querySelectorAll('.phrase-tag-btn[data-tag]').forEach(btn => {
-        const tag = btn.getAttribute('data-tag');
-        const active = !!tag && isWrappedTag(tag);
-        if (btn.classList.contains('nb-pen-dot') || btn.classList.contains('nb-hl-chip')) {
-          btn.classList.toggle('v2-pen-active', active);
-        } else {
-          btn.classList.toggle('v2-btn-active', active);
-        }
-      });
+      for (let i = 0; i < cache.phraseBtns.length; i++) {
+        const item = cache.phraseBtns[i];
+        const active = !!item.tag && isWrappedTag(item.openTok, item.closeTok);
+        item.btn.classList.toggle(item.isPenStyle ? 'v2-pen-active' : 'v2-btn-active', active);
+      }
     }
 
     // =====================================================
@@ -4306,7 +4499,6 @@ flowchart TD
     function saveToLocalStorage() {
       if (isViewingSharedNote) return;
       try {
-        const rootStyle = document.documentElement.style;
         const payload = {
           rawText: rawInput.value,
           theme: currentTheme,
@@ -4316,15 +4508,20 @@ flowchart TD
           nbPreset: nbInkPresetSelect ? nbInkPresetSelect.value : 'bic4',
           noRedMargin: noRedMargin,
           snapLines: snapLinesEnabled,
+          paperLineStep: paperLineStep,
+          paperLineOpacity: paperLineOpacity,
+          inkContrast: inkContrast,
+          paperComfortPreset: paperComfortPreset,
+          paperTintMode: paperTintMode,
           twoCol: ficheTwoColEnabled,
           ribbonPinned: typeof isRibbonPinned === 'boolean' ? isRibbonPinned : true,
           fontSize: fontSizeSlider ? fontSizeSlider.value : '16.5',
           lineHeight: lineHeightSlider ? lineHeightSlider.value : '1.78',
           colors: {
-            title: rootStyle.getPropertyValue('--nb-title-color') || '#c92a2a',
-            text: rootStyle.getPropertyValue('--nb-text-color') || '#1e293b',
-            bold: rootStyle.getPropertyValue('--nb-bold-color') || '#1850b8',
-            math: rootStyle.getPropertyValue('--nb-math-color') || '#1b7a34'
+            title: nbRawRoleColors.title || '#c92a2a',
+            text: nbRawRoleColors.text || '#1e293b',
+            bold: nbRawRoleColors.bold || '#1850b8',
+            math: nbRawRoleColors.math || '#1b7a34'
           },
           imageStyles: typeof serializeImageStyles === 'function' ? serializeImageStyles() : {}
         };
@@ -4407,6 +4604,23 @@ flowchart TD
         if (data.nbPreset && nbInkPresetSelect) {
           nbInkPresetSelect.value = data.nbPreset;
         }
+        if (typeof data.paperLineStep === 'number' && Number.isFinite(data.paperLineStep)) {
+          paperLineStep = Math.max(24, Math.min(44, Math.round(data.paperLineStep / 2) * 2));
+        }
+        if (typeof data.paperLineOpacity === 'number' && Number.isFinite(data.paperLineOpacity)) {
+          paperLineOpacity = Math.max(15, Math.min(100, Math.round(data.paperLineOpacity)));
+        }
+        if (typeof data.inkContrast === 'number' && Number.isFinite(data.inkContrast)) {
+          inkContrast = Math.max(55, Math.min(100, Math.round(data.inkContrast)));
+        }
+        if (typeof data.paperComfortPreset === 'string' && ['standard', 'doux', 'nuit', 'custom'].includes(data.paperComfortPreset)) {
+          paperComfortPreset = data.paperComfortPreset;
+        }
+        if (typeof data.paperTintMode === 'string' && ['standard', 'doux', 'nuit'].includes(data.paperTintMode)) {
+          paperTintMode = data.paperTintMode;
+        } else {
+          paperTintMode = ['standard', 'doux', 'nuit'].includes(paperComfortPreset) ? paperComfortPreset : 'standard';
+        }
         if (data.colors) {
           if (data.colors.title) setRoleColor('title', data.colors.title, false);
           if (data.colors.text) setRoleColor('text', data.colors.text, false);
@@ -4416,6 +4630,7 @@ flowchart TD
         if (data.theme && ['theme-dark', 'theme-light', 'theme-notebook'].includes(data.theme)) {
           applyThemeSelection(data.theme, false);
         }
+        if (typeof applyNotebookVisualSettings === 'function') applyNotebookVisualSettings();
         if (data.imageStyles && typeof restoreImageStyles === 'function') {
           restoreImageStyles(data.imageStyles);
         }
@@ -5525,6 +5740,8 @@ flowchart TD
     function createDefaultImageStyle() {
       return {
         widthPct: null,
+        heightPx: null,
+        freeStretch: false,
         layout: 'center',
         xPct: 8,
         yPx: 32,
@@ -5544,6 +5761,9 @@ flowchart TD
       let widthPct = (typeof s.widthPct === 'number' && !Number.isNaN(s.widthPct))
         ? Math.max(15, Math.min(100, Math.round(s.widthPct * 10) / 10))
         : null;
+      const heightPx = (typeof s.heightPx === 'number' && Number.isFinite(s.heightPx) && s.heightPx > 0)
+        ? Math.max(48, Math.min(1400, Math.round(s.heightPx)))
+        : null;
       const maxX = Math.max(0, 100 - (widthPct != null ? widthPct : 50));
       const xPct = (typeof s.xPct === 'number' && !Number.isNaN(s.xPct))
         ? Math.max(0, Math.min(maxX, Math.round(s.xPct * 10) / 10))
@@ -5562,6 +5782,8 @@ flowchart TD
         : '';
       return {
         widthPct,
+        heightPx,
+        freeStretch: !!s.freeStretch,
         layout,
         xPct,
         yPx,
@@ -6276,13 +6498,15 @@ flowchart TD
         const capHtmlStr = st.showCaption
           ? `<figcaption class="inktex-img-caption" data-placeholder="Légende..."${isCapEmpty ? ' data-caption-empty="true"' : ''}>${captionHtml}</figcaption>`
           : '';
+        const isStretched = st.heightPx != null;
+        const imgStyleAttr = isStretched ? ` style="height:${st.heightPx}px"` : '';
         const imgAttrs = kind === 'local'
-          ? `data-local-img-id="${imgId}" alt="${alt}" class="inktex-img" loading="lazy"`
-          : `src="${urlTok}" alt="${alt}" class="inktex-img" loading="lazy" referrerpolicy="no-referrer"`;
+          ? `data-local-img-id="${imgId}" alt="${alt}" class="inktex-img" loading="lazy" decoding="async"${imgStyleAttr}`
+          : `src="${urlTok}" alt="${alt}" class="inktex-img" loading="lazy" decoding="async" referrerpolicy="no-referrer"${imgStyleAttr}`;
         const extraAttrs = kind === 'local'
           ? `data-local-img-id="${imgId}"`
           : `data-ext-src="${urlTok}"`;
-        return `<span class="inktex-img-wrap" data-img-key="${escapeHtml(imgKey)}" data-img-kind="${kind}" ${extraAttrs} data-img-alt="${alt}" data-img-layout="${st.layout}" data-img-blend="${st.paperBlend ? 'paper' : 'normal'}" data-img-borderless="${st.borderless ? 'true' : 'false'}" data-img-caption="${st.showCaption ? 'true' : 'false'}"${autoAttr}${styleAttr}><img ${imgAttrs} />${capHtmlStr}</span>`;
+        return `<span class="inktex-img-wrap" data-img-key="${escapeHtml(imgKey)}" data-img-kind="${kind}" ${extraAttrs} data-img-alt="${alt}" data-img-layout="${st.layout}" data-img-blend="${st.paperBlend ? 'paper' : 'normal'}" data-img-borderless="${st.borderless ? 'true' : 'false'}" data-img-caption="${st.showCaption ? 'true' : 'false'}" data-img-stretched="${isStretched ? 'true' : 'false'}"${autoAttr}${styleAttr}><img ${imgAttrs} />${capHtmlStr}</span>`;
       }
 
       function formatInlineMarkdown(lineText) {
@@ -6669,7 +6893,7 @@ flowchart TD
       if (window.DOMPurify) {
         finalHtml = window.DOMPurify.sanitize(finalHtml, {
           USE_PROFILES: { html: true },
-          ADD_ATTR: ['style', 'class', 'tabindex', 'role', 'aria-label', 'data-pt-size', 'data-task-idx', 'data-mermaid-idx', 'data-lang', 'data-local-img-id', 'data-img-key', 'data-img-kind', 'data-img-layout', 'data-img-blend', 'data-img-borderless', 'data-img-caption', 'data-placeholder', 'data-caption-empty', 'data-img-autosize', 'data-ext-src', 'data-img-alt', 'target', 'rel', 'type', 'checked', 'start', 'src', 'alt', 'loading', 'referrerpolicy']
+          ADD_ATTR: ['style', 'class', 'tabindex', 'role', 'aria-label', 'data-pt-size', 'data-task-idx', 'data-mermaid-idx', 'data-lang', 'data-local-img-id', 'data-img-key', 'data-img-kind', 'data-img-layout', 'data-img-blend', 'data-img-borderless', 'data-img-caption', 'data-img-stretched', 'data-placeholder', 'data-caption-empty', 'data-img-autosize', 'data-ext-src', 'data-img-alt', 'target', 'rel', 'type', 'checked', 'start', 'src', 'alt', 'loading', 'decoding', 'referrerpolicy']
         });
       } else {
         if (updateGlobals) renderedWithoutPurify = true;
@@ -6699,7 +6923,7 @@ flowchart TD
       const tpl = document.createElement('template');
       tpl.innerHTML = html;
       const blockedTags = new Set(['SCRIPT', 'IFRAME', 'OBJECT', 'EMBED', 'STYLE', 'LINK', 'META', 'BASE', 'FORM', 'MATH', 'SVG']);
-      const allowedStyleProps = new Set(['text-align', 'font-size', 'line-height', 'width', 'transform', 'mix-blend-mode', 'left', 'top', 'z-index']);
+      const allowedStyleProps = new Set(['text-align', 'font-size', 'line-height', 'width', 'height', 'object-fit', 'transform', 'mix-blend-mode', 'left', 'top', 'z-index']);
       const walk = (node) => {
         for (const child of Array.from(node.childNodes)) {
           if (child.nodeType === 1) {
@@ -6865,43 +7089,81 @@ flowchart TD
     }
 
     let hasDeferredMermaidRender = false;
+    let _readerDomVersion = 0;
+    let _fontsReadyCount = 0;
+    let _lastInlineMathConstrainSig = '';
+
     function isReaderVisible() {
       if (!readerContainer || readerContainer.classList.contains('hidden')) return false;
       const rect = readerContainer.getBoundingClientRect();
       return rect.width > 0 && rect.height > 0;
     }
 
-    function constrainOverflowingInlineMath() {
+    function constrainOverflowingInlineMath(force = false) {
       if (!isReaderVisible() || !readerOutput) return;
-      const inlineMaths = readerOutput.querySelectorAll('.katex');
-      if (inlineMaths.length === 0) return;
-      for (const el of inlineMaths) {
+      const readerWidth = readerOutput.clientWidth;
+      if (!readerWidth) return;
+      const rs = document.documentElement.style;
+      const sig = `${readerWidth}|${_readerDomVersion}|${currentTheme}|${ficheTwoColEnabled ? 1 : 0}|${rs.getPropertyValue('--reader-font-size')}|${rs.getPropertyValue('--reader-line-height')}|${rs.getPropertyValue('--reader-base-font')}|${rs.getPropertyValue('--nb-font')}|${_fontsReadyCount}`;
+      if (!force && sig === _lastInlineMathConstrainSig) return;
+      _lastInlineMathConstrainSig = sig;
+
+      const allMaths = readerOutput.querySelectorAll('.katex');
+      if (allMaths.length === 0) return;
+
+      // Filter once to inline formulas only (skip display math and table cells)
+      const eligible = [];
+      for (let i = 0; i < allMaths.length; i++) {
+        const el = allMaths[i];
         if (!el.closest('.katex-display, .inktex-table-wrap')) {
+          eligible.push(el);
+        }
+      }
+      if (eligible.length === 0) return;
+
+      // Phase 1 (Write ONLY): clear existing constrain class before any geometric reads
+      for (let i = 0; i < eligible.length; i++) {
+        const el = eligible[i];
+        if (el.classList.contains('katex-scroll-x')) {
           el.classList.remove('katex-scroll-x');
         }
       }
-      const readerWidth = readerOutput.clientWidth;
-      if (!readerWidth) return;
+
+      // Phase 2 (Read ONLY): measure container columns, parent widths (cached), and every formula in one layout pass
       const csOut = window.getComputedStyle(readerOutput);
       const parsedCols = parseInt(csOut.columnCount, 10);
       const colGap = parseFloat(csOut.columnGap) || 32;
       const activeCols = (!isNaN(parsedCols) && parsedCols > 1) ? parsedCols : 1;
       const singleColWidth = activeCols > 1 ? Math.floor((readerWidth - colGap * (activeCols - 1)) / activeCols) : readerWidth;
-      for (const el of inlineMaths) {
-        if (el.closest('.katex-display, .inktex-table-wrap')) continue;
+
+      const parentWidthCache = new Map();
+      const toConstrain = [];
+
+      for (let i = 0; i < eligible.length; i++) {
+        const el = eligible[i];
         const parentBox = el.closest('li, blockquote, .inktex-callout-body, p, h1, h2, h3, h4, h5, h6') || readerOutput;
+        let parentClientW = parentWidthCache.get(parentBox);
+        if (parentClientW === undefined) {
+          parentClientW = parentBox.clientWidth;
+          parentWidthCache.set(parentBox, parentClientW);
+        }
         const capWidth = (activeCols > 1 && parentBox.tagName === 'H1') ? readerWidth : singleColWidth;
-        const avail = Math.max(80, Math.min(capWidth, parentBox.clientWidth || capWidth) - 2);
+        const avail = Math.max(80, Math.min(capWidth, parentClientW || capWidth) - 2);
         let widestBase = 0;
         // Support both KaTeX 0.19+ (.katex-base) and legacy (.base)
         const bases = el.querySelectorAll(':scope > .katex-html > .katex-base, :scope > .katex-html > .base');
-        for (const b of bases) {
-          const w = b.getBoundingClientRect().width;
+        for (let j = 0; j < bases.length; j++) {
+          const w = bases[j].getBoundingClientRect().width;
           if (w > widestBase) widestBase = w;
         }
         if (widestBase > avail || el.scrollWidth > avail + 2) {
-          el.classList.add('katex-scroll-x');
+          toConstrain.push(el);
         }
+      }
+
+      // Phase 3 (Write ONLY): apply scroll wrapper class in one batch
+      for (let i = 0; i < toConstrain.length; i++) {
+        toConstrain[i].classList.add('katex-scroll-x');
       }
     }
 
@@ -7080,12 +7342,14 @@ flowchart TD
 
       // 2. Active Recall Keyboard Accessibility attributes (events handled via delegation)
       if (activeRecallMode) {
+        hadActiveRecallAttributes = true;
         readerOutput.querySelectorAll(RECALL_SELECTOR).forEach(el => {
           el.setAttribute('tabindex', '0');
           el.setAttribute('role', 'button');
           el.setAttribute('aria-pressed', String(el.classList.contains('recall-revealed')));
         });
-      } else {
+      } else if (hadActiveRecallAttributes) {
+        hadActiveRecallAttributes = false;
         readerOutput.querySelectorAll('[role="button"][aria-pressed]').forEach(el => {
           el.classList.remove('recall-revealed');
           el.removeAttribute('tabindex');
@@ -7192,6 +7456,8 @@ flowchart TD
       const newImg = newNode.querySelector('img.inktex-img');
       if (oldImg && newImg) {
         oldImg.alt = newImg.alt || '';
+        oldImg.style.height = newImg.style.height || '';
+        oldImg.style.objectFit = newImg.style.objectFit || '';
       }
       const oldCap = reusable.querySelector('.inktex-img-caption');
       const newCap = newNode.querySelector('.inktex-img-caption');
@@ -7211,6 +7477,7 @@ flowchart TD
 
     function patchReaderOutput(nextHtml, forceFullReplace = false) {
       try {
+        _readerDomVersion++;
         const tpl = document.createElement('template');
         tpl.innerHTML = nextHtml;
         const incoming = Array.from(tpl.content.childNodes);
@@ -7229,33 +7496,39 @@ flowchart TD
 
         const mountedImgWrapsByKey = new Map();
         const reusableSet = new Set();
-        Array.from(readerOutput.childNodes).forEach(node => {
-          if (node.nodeType === 1 && node.classList.contains('inktex-img-wrap')) {
-            const key = node.getAttribute('data-img-key');
-            if (key && !mountedImgWrapsByKey.has(key)) {
-              mountedImgWrapsByKey.set(key, node);
-            }
-          }
-        });
         const plannedReuses = new Array(incoming.length).fill(null);
-        for (let i = 0; i < incoming.length; i++) {
-          const newNode = incoming[i];
-          if (newNode.nodeType === 1 && newNode.classList.contains('inktex-img-wrap')) {
-            const key = newNode.getAttribute('data-img-key');
-            const candidate = key ? mountedImgWrapsByKey.get(key) : null;
-            if (candidate) {
-              const oldSrc = candidate.querySelector('img.inktex-img')?.getAttribute('src') || '';
-              const newSrc = newNode.querySelector('img.inktex-img')?.getAttribute('src') || '';
-              if (oldSrc && oldSrc === newSrc) {
-                plannedReuses[i] = candidate;
-                reusableSet.add(candidate);
-                mountedImgWrapsByKey.delete(key);
+        if (nextHtml.includes('inktex-img-wrap')) {
+          Array.from(readerOutput.childNodes).forEach(node => {
+            if (node.nodeType === 1 && node.classList.contains('inktex-img-wrap')) {
+              const key = node.getAttribute('data-img-key');
+              if (key && !mountedImgWrapsByKey.has(key)) {
+                mountedImgWrapsByKey.set(key, node);
+              }
+            }
+          });
+          if (mountedImgWrapsByKey.size > 0) {
+            for (let i = 0; i < incoming.length; i++) {
+              const newNode = incoming[i];
+              if (newNode.nodeType === 1 && newNode.classList.contains('inktex-img-wrap')) {
+                const key = newNode.getAttribute('data-img-key');
+                const candidate = key ? mountedImgWrapsByKey.get(key) : null;
+                if (candidate) {
+                  const oldSrc = candidate.querySelector('img.inktex-img')?.getAttribute('src') || '';
+                  const newSrc = newNode.querySelector('img.inktex-img')?.getAttribute('src') || '';
+                  if (oldSrc && oldSrc === newSrc) {
+                    plannedReuses[i] = candidate;
+                    reusableSet.add(candidate);
+                    mountedImgWrapsByKey.delete(key);
+                  }
+                }
               }
             }
           }
         }
 
-        const activeCaptionEl = readerOutput.querySelector('.inktex-img-caption.inktex-caption-editing');
+        const activeCaptionEl = reusableSet.size > 0
+          ? readerOutput.querySelector('.inktex-img-caption.inktex-caption-editing')
+          : null;
 
         for (let i = 0; i < incoming.length; i++) {
           const newNode = incoming[i];
@@ -7264,8 +7537,10 @@ flowchart TD
           const reusable = plannedReuses[i];
 
           if (reusable) {
-            syncMountedImageWrap(reusable, newNode, activeCaptionEl);
-            renderedBlockSourceMap.set(reusable, nextSig);
+            if (renderedBlockSourceMap.get(reusable) !== nextSig) {
+              syncMountedImageWrap(reusable, newNode, activeCaptionEl);
+              renderedBlockSourceMap.set(reusable, nextSig);
+            }
             if (!curNode) {
               readerOutput.appendChild(reusable);
             } else if (curNode !== reusable) {
@@ -7893,48 +8168,73 @@ flowchart TD
       });
     }, { passive: true });
 
-    // Draggable Split Resizer (Mouse + iPad Touch / Apple Pencil + Keyboard Arrow Keys)
+    // Draggable Split Resizer (Mouse + iPad Touch / Apple Pencil + Keyboard Arrow Keys, rAF-coalesced)
     const splitResizer = document.getElementById('splitResizer');
     if (splitResizer) {
       let draggingSplit = false;
       let currentEditorWidthPct = 43;
+      let splitGridRect = null;
+      let splitDragRaf = null;
+      let pendingSplitClientX = null;
       const setSplitPct = (pct) => {
         currentEditorWidthPct = Math.max(25, Math.min(68, pct));
         editorContainer.style.setProperty('--editor-width', `${currentEditorWidthPct.toFixed(1)}%`);
         scheduleInlineMathConstrain();
         if (typeof clampFreeImagesToCard === 'function') clampFreeImagesToCard();
-        if (typeof positionImageToolbar === 'function' && selectedImageKey) positionImageToolbar();
+        if (typeof schedulePositionImageToolbar === 'function' && selectedImageKey) schedulePositionImageToolbar();
       };
       const updateSplitFromClientX = (clientX) => {
-        const rect = workspaceGrid.getBoundingClientRect();
-        if (!rect.width) return;
+        const rect = splitGridRect || workspaceGrid.getBoundingClientRect();
+        if (!rect || !rect.width) return;
         setSplitPct(((clientX - rect.left) / rect.width) * 100);
+      };
+      const queueSplitClientX = (clientX) => {
+        pendingSplitClientX = clientX;
+        if (splitDragRaf) return;
+        splitDragRaf = requestAnimationFrame(() => {
+          splitDragRaf = null;
+          if (!draggingSplit || pendingSplitClientX === null) return;
+          const x = pendingSplitClientX;
+          pendingSplitClientX = null;
+          updateSplitFromClientX(x);
+        });
+      };
+      const finishSplitDrag = (flushFinal = true) => {
+        if (!draggingSplit) return;
+        if (splitDragRaf) {
+          cancelAnimationFrame(splitDragRaf);
+          splitDragRaf = null;
+        }
+        if (flushFinal && pendingSplitClientX !== null) {
+          updateSplitFromClientX(pendingSplitClientX);
+        }
+        pendingSplitClientX = null;
+        draggingSplit = false;
+        splitGridRect = null;
+        document.body.style.cursor = '';
       };
       splitResizer.addEventListener('mousedown', (e) => {
         e.preventDefault();
         draggingSplit = true;
+        splitGridRect = workspaceGrid.getBoundingClientRect();
         document.body.style.cursor = 'col-resize';
       });
       window.addEventListener('mousemove', (e) => {
         if (!draggingSplit) return;
-        updateSplitFromClientX(e.clientX);
-      });
-      window.addEventListener('mouseup', () => {
-        if (draggingSplit) {
-          draggingSplit = false;
-          document.body.style.cursor = '';
-        }
-      });
+        queueSplitClientX(e.clientX);
+      }, { passive: true });
+      window.addEventListener('mouseup', () => finishSplitDrag(true));
       splitResizer.addEventListener('touchstart', () => {
         draggingSplit = true;
+        splitGridRect = workspaceGrid.getBoundingClientRect();
       }, { passive: true });
       window.addEventListener('touchmove', (e) => {
         if (!draggingSplit || !e.touches?.[0]) return;
-        updateSplitFromClientX(e.touches[0].clientX);
+        queueSplitClientX(e.touches[0].clientX);
       }, { passive: true });
-      window.addEventListener('touchend', () => {
-        draggingSplit = false;
-      }, { passive: true });
+      window.addEventListener('touchend', () => finishSplitDrag(true), { passive: true });
+      window.addEventListener('touchcancel', () => finishSplitDrag(false), { passive: true });
+      window.addEventListener('blur', () => finishSplitDrag(false));
       splitResizer.addEventListener('dblclick', () => {
         setSplitPct(43);
       });
@@ -7966,6 +8266,7 @@ flowchart TD
         readerCard.classList.remove('paper-lignes', 'paper-seyes', 'paper-quadrille', 'paper-pointille', 'paper-cornell', 'paper-parchemin', 'paper-vierge');
         readerCard.classList.add(e.target.value);
         if (typeof updateActivePaperLabel === 'function') updateActivePaperLabel(e.target.value);
+        if (typeof applyNotebookVisualSettings === 'function') applyNotebookVisualSettings();
         scheduleInlineMathConstrain();
         saveToLocalStorage();
       });
@@ -8098,6 +8399,7 @@ flowchart TD
 
     let resizeMathDebounce = null;
     window.addEventListener('resize', () => {
+      if (typeof _cachedSafeTopInset !== 'undefined') _cachedSafeTopInset = null;
       if (window.innerWidth >= 1024 && currentWorkspaceView === 'editor') {
         setWorkspaceView('split');
       }
@@ -8111,9 +8413,9 @@ flowchart TD
       resizeMathDebounce = setTimeout(() => {
         constrainOverflowingInlineMath();
         if (typeof clampFreeImagesToCard === 'function') clampFreeImagesToCard();
-        if (typeof positionImageToolbar === 'function' && selectedImageKey) positionImageToolbar();
+        if (typeof schedulePositionImageToolbar === 'function' && selectedImageKey) schedulePositionImageToolbar();
       }, 120);
-    });
+    }, { passive: true });
 
     document.getElementById('btnToggleLayout').addEventListener('click', () => {
       setWorkspaceView(isFullReaderMode ? 'split' : 'reader');
@@ -8234,6 +8536,7 @@ flowchart TD
         workspaceGrid.classList.add('notebook-mode-spacing');
         syncRibbonToggleUI(true);
         if (nbPaperSelect) updateActivePaperLabel(nbPaperSelect.value);
+        _lastDockSyncSig.len = -1;
         if (typeof syncDockActiveStates === 'function') syncDockActiveStates();
       } else {
         setNbStyleDrawer(false);
@@ -8311,8 +8614,8 @@ flowchart TD
       if (floatingPenPopup && !floatingPenPopup.classList.contains('hidden')) {
         floatingPenPopup.classList.add('hidden');
       }
-      if (selectedImageKey && typeof positionImageToolbar === 'function') {
-        positionImageToolbar();
+      if (selectedImageKey && typeof schedulePositionImageToolbar === 'function') {
+        schedulePositionImageToolbar();
       }
       if (currentTheme !== 'theme-notebook' || scrollRafPending) return;
       scrollRafPending = true;
@@ -8396,7 +8699,7 @@ flowchart TD
       showToast('Police du cahier appliquée !');
     });
 
-    // Role Color Swatches & Presets
+    // Role Color Swatches, Paper Comfort & Visual Spacing Engine
     const ROLE_CSS_VAR_MAP = {
       title: '--nb-title-color',
       text: '--nb-text-color',
@@ -8404,18 +8707,291 @@ flowchart TD
       math: '--nb-math-color'
     };
 
+    const PAPER_VISUAL_PROFILES = {
+      'paper-lignes': {
+        bg: { standard: '#fdfbf7', doux: '#f6efe0', nuit: '#ede3ce' },
+        line: [147, 197, 253, 0.45],
+        margin: [239, 68, 68, 0.42]
+      },
+      'paper-seyes': {
+        bg: { standard: '#fdfbf7', doux: '#f6efe0', nuit: '#ede3ce' },
+        line: [79, 70, 229, 0.38],
+        subline: [147, 197, 253, 0.25],
+        seyesVert: [99, 102, 241, 0.16],
+        margin: [239, 68, 68, 0.45]
+      },
+      'paper-quadrille': {
+        bg: { standard: '#fdfbf7', doux: '#f6efe0', nuit: '#ede3ce' },
+        line: [148, 163, 184, 0.28],
+        margin: [239, 68, 68, 0.42]
+      },
+      'paper-pointille': {
+        bg: { standard: '#fdfbf7', doux: '#f6efe0', nuit: '#ede3ce' },
+        line: [100, 116, 139, 0.38],
+        margin: [239, 68, 68, 0.42]
+      },
+      'paper-cornell': {
+        bg: { standard: '#fdfbf7', doux: '#f6efe0', nuit: '#ede3ce' },
+        line: [147, 197, 253, 0.40],
+        margin: [239, 68, 68, 0.48]
+      },
+      'paper-parchemin': {
+        bg: { standard: '#f8f1dc', doux: '#f3ead2', nuit: '#e8ddc2' },
+        line: [180, 145, 95, 0.28],
+        margin: [180, 83, 9, 0.34]
+      },
+      'paper-vierge': {
+        bg: { standard: '#ffffff', doux: '#ffffff', nuit: '#ffffff' },
+        line: [203, 213, 225, 0.35],
+        margin: [239, 68, 68, 0.42]
+      }
+    };
+
+    const COMFORT_PRESETS = {
+      standard: { inkContrast: 100, paperLineOpacity: 100 },
+      doux: { inkContrast: 85, paperLineOpacity: 65 },
+      nuit: { inkContrast: 76, paperLineOpacity: 48 }
+    };
+
+    const nbLineSpacingSlider = document.getElementById('nbLineSpacingSlider');
+    const nbLineSpacingLabel = document.getElementById('nbLineSpacingLabel');
+    const nbLineOpacitySlider = document.getElementById('nbLineOpacitySlider');
+    const nbLineOpacityLabel = document.getElementById('nbLineOpacityLabel');
+    const nbInkContrastSlider = document.getElementById('nbInkContrastSlider');
+    const nbInkContrastLabel = document.getElementById('nbInkContrastLabel');
+    const btnResetNbPaperStyle = document.getElementById('btnResetNbPaperStyle');
+
+    function parseHexColorRgb(hex) {
+      const clean = String(hex || '').trim().replace(/^#/, '');
+      if (/^[0-9a-f]{3}$/i.test(clean)) {
+        return [
+          parseInt(clean[0] + clean[0], 16),
+          parseInt(clean[1] + clean[1], 16),
+          parseInt(clean[2] + clean[2], 16)
+        ];
+      }
+      if (/^[0-9a-f]{6}$/i.test(clean)) {
+        return [
+          parseInt(clean.slice(0, 2), 16),
+          parseInt(clean.slice(2, 4), 16),
+          parseInt(clean.slice(4, 6), 16)
+        ];
+      }
+      return [30, 41, 59];
+    }
+
+    function blendHexTowardSurface(fgHex, bgHex, contrastPct) {
+      const t = Math.max(0.55, Math.min(1, Number(contrastPct || 100) / 100));
+      const [fr, fg, fb] = parseHexColorRgb(fgHex);
+      const [br, bg, bb] = parseHexColorRgb(bgHex);
+      const toHex = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+      if (t >= 0.999) return `#${toHex(fr)}${toHex(fg)}${toHex(fb)}`;
+      const r = br + (fr - br) * t;
+      const g = bg + (fg - bg) * t;
+      const b = bb + (fb - bb) * t;
+      return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+    }
+
+    function getActiveNotebookPaperKey() {
+      const val = nbPaperSelect?.value || '';
+      if (PAPER_VISUAL_PROFILES[val]) return val;
+      for (const k of Object.keys(PAPER_VISUAL_PROFILES)) {
+        if (readerCard?.classList?.contains(k)) return k;
+      }
+      return 'paper-lignes';
+    }
+
+    function getActiveNotebookPaperBg() {
+      const paperKey = getActiveNotebookPaperKey();
+      const prof = PAPER_VISUAL_PROFILES[paperKey] || PAPER_VISUAL_PROFILES['paper-lignes'];
+      const tintKey = ['standard', 'doux', 'nuit'].includes(paperTintMode) ? paperTintMode : 'standard';
+      return prof.bg[tintKey] || prof.bg.standard;
+    }
+
+    function applyNotebookInkColors() {
+      const surfaceBg = getActiveNotebookPaperBg();
+      const rootStyle = document.documentElement.style;
+      for (const [role, cssVar] of Object.entries(ROLE_CSS_VAR_MAP)) {
+        const rawColor = nbRawRoleColors[role] || '#1e293b';
+        const rendered = blendHexTowardSurface(rawColor, surfaceBg, inkContrast);
+        rootStyle.setProperty(cssVar, rendered);
+      }
+    }
+
+    function applyNotebookVisualSettings() {
+      const step = Math.max(24, Math.min(44, Math.round((Number(paperLineStep) || 34) / 2) * 2));
+      paperLineStep = step;
+      const lineStop = step - 1;
+      const seyesSubStep = Math.round((step / 4) * 10) / 10;
+      const seyesSubStop = Math.round((seyesSubStep - 1) * 10) / 10;
+      const gridStep = Math.max(16, Math.round(step * 0.72));
+      const gridStop = gridStep - 1;
+      const dotStep = Math.max(15, Math.round(step * 0.68));
+
+      const op = Math.max(15, Math.min(100, Math.round(Number(paperLineOpacity) || 100)));
+      paperLineOpacity = op;
+      const alphaScale = op / 100;
+      inkContrast = Math.max(55, Math.min(100, Math.round(Number(inkContrast) || 100)));
+
+      const paperKey = getActiveNotebookPaperKey();
+      const prof = PAPER_VISUAL_PROFILES[paperKey] || PAPER_VISUAL_PROFILES['paper-lignes'];
+      const lineTuple = prof.line || [147, 197, 253, 0.45];
+      const subTuple = prof.subline || [147, 197, 253, 0.25];
+      const vertTuple = prof.seyesVert || [99, 102, 241, 0.16];
+      const marginTuple = prof.margin || [239, 68, 68, 0.42];
+      const fmtRgba = ([r, g, b, a]) => `rgba(${r}, ${g}, ${b}, ${(a * alphaScale).toFixed(3)})`;
+
+      const rootStyle = document.documentElement.style;
+      const elevatedBg = paperKey === 'paper-vierge'
+        ? '#f8fafc'
+        : (paperTintMode === 'nuit'
+          ? 'rgba(110, 86, 52, 0.095)'
+          : (paperTintMode === 'doux' ? 'rgba(120, 96, 62, 0.075)' : 'rgba(120, 96, 62, 0.06)'));
+      rootStyle.setProperty('--nb-paper-bg', getActiveNotebookPaperBg());
+      rootStyle.setProperty('--nb-elevated-bg', elevatedBg);
+      rootStyle.setProperty('--paper-line-step', `${step}px`);
+      rootStyle.setProperty('--paper-line-stop', `${lineStop}px`);
+      rootStyle.setProperty('--paper-seyes-sub-step', `${seyesSubStep}px`);
+      rootStyle.setProperty('--paper-seyes-sub-stop', `${seyesSubStop}px`);
+      rootStyle.setProperty('--paper-grid-step', `${gridStep}px`);
+      rootStyle.setProperty('--paper-grid-stop', `${gridStop}px`);
+      rootStyle.setProperty('--paper-dot-step', `${dotStep}px`);
+      rootStyle.setProperty('--paper-line-color', fmtRgba(lineTuple));
+      rootStyle.setProperty('--paper-subline-color', fmtRgba(subTuple));
+      rootStyle.setProperty('--paper-seyes-vert-color', fmtRgba(vertTuple));
+      rootStyle.setProperty('--paper-margin-color', fmtRgba(marginTuple));
+
+      applyNotebookInkColors();
+
+      if (nbLineSpacingSlider) nbLineSpacingSlider.value = String(step);
+      if (nbLineSpacingLabel) nbLineSpacingLabel.textContent = `${step}px`;
+      if (nbLineOpacitySlider) nbLineOpacitySlider.value = String(op);
+      if (nbLineOpacityLabel) nbLineOpacityLabel.textContent = `${op}%`;
+      if (nbInkContrastSlider) nbInkContrastSlider.value = String(inkContrast);
+      if (nbInkContrastLabel) nbInkContrastLabel.textContent = `${inkContrast}%`;
+      if (!window._nbComfortBtnsCache) {
+        window._nbComfortBtnsCache = Array.from(document.querySelectorAll('.nb-comfort-preset-btn[data-comfort-preset]'));
+      }
+      window._nbComfortBtnsCache.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-comfort-preset') === paperComfortPreset));
+      });
+    }
+
+    function syncComfortPresetFromSliders() {
+      let matched = 'custom';
+      for (const [k, p] of Object.entries(COMFORT_PRESETS)) {
+        if (inkContrast === p.inkContrast && paperLineOpacity === p.paperLineOpacity && (k === paperTintMode || k === 'standard' && paperTintMode === 'standard')) {
+          matched = k;
+          break;
+        }
+      }
+      paperComfortPreset = matched;
+    }
+
+    let _nbVisualSliderRaf = null;
+    let _nbVisualNeedMathConstrain = false;
+    function scheduleNotebookVisualSliderUpdate(needMathConstrain = false) {
+      if (needMathConstrain) _nbVisualNeedMathConstrain = true;
+      if (_nbVisualSliderRaf) return;
+      _nbVisualSliderRaf = requestAnimationFrame(() => {
+        _nbVisualSliderRaf = null;
+        const doMath = _nbVisualNeedMathConstrain;
+        _nbVisualNeedMathConstrain = false;
+        applyNotebookVisualSettings();
+        if (doMath) scheduleInlineMathConstrain();
+      });
+    }
+    function flushNotebookVisualSliderSave(needMathConstrain = false) {
+      if (_nbVisualSliderRaf) {
+        cancelAnimationFrame(_nbVisualSliderRaf);
+        _nbVisualSliderRaf = null;
+      }
+      const doMath = _nbVisualNeedMathConstrain || needMathConstrain;
+      _nbVisualNeedMathConstrain = false;
+      applyNotebookVisualSettings();
+      if (doMath) scheduleInlineMathConstrain();
+      clearTimeout(storageSaveDebounce);
+      saveToLocalStorage();
+    }
+
+    nbLineSpacingSlider?.addEventListener('input', (e) => {
+      paperLineStep = Math.max(24, Math.min(44, Math.round(Number(e.target.value) / 2) * 2));
+      if (nbLineSpacingLabel) nbLineSpacingLabel.textContent = `${paperLineStep}px`;
+      scheduleNotebookVisualSliderUpdate(true);
+      scheduleSaveToLocalStorage();
+    });
+    nbLineSpacingSlider?.addEventListener('change', (e) => {
+      paperLineStep = Math.max(24, Math.min(44, Math.round(Number(e.target.value) / 2) * 2));
+      flushNotebookVisualSliderSave(true);
+    });
+
+    nbLineOpacitySlider?.addEventListener('input', (e) => {
+      paperLineOpacity = Math.max(15, Math.min(100, Math.round(Number(e.target.value))));
+      if (nbLineOpacityLabel) nbLineOpacityLabel.textContent = `${paperLineOpacity}%`;
+      syncComfortPresetFromSliders();
+      scheduleNotebookVisualSliderUpdate(false);
+      scheduleSaveToLocalStorage();
+    });
+    nbLineOpacitySlider?.addEventListener('change', (e) => {
+      paperLineOpacity = Math.max(15, Math.min(100, Math.round(Number(e.target.value))));
+      syncComfortPresetFromSliders();
+      flushNotebookVisualSliderSave(false);
+    });
+
+    nbInkContrastSlider?.addEventListener('input', (e) => {
+      inkContrast = Math.max(55, Math.min(100, Math.round(Number(e.target.value))));
+      if (nbInkContrastLabel) nbInkContrastLabel.textContent = `${inkContrast}%`;
+      syncComfortPresetFromSliders();
+      scheduleNotebookVisualSliderUpdate(false);
+      scheduleSaveToLocalStorage();
+    });
+    nbInkContrastSlider?.addEventListener('change', (e) => {
+      inkContrast = Math.max(55, Math.min(100, Math.round(Number(e.target.value))));
+      syncComfortPresetFromSliders();
+      flushNotebookVisualSliderSave(false);
+    });
+
+    document.querySelectorAll('.nb-comfort-preset-btn[data-comfort-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-comfort-preset');
+        const preset = COMFORT_PRESETS[key];
+        if (!preset) return;
+        paperComfortPreset = key;
+        paperTintMode = key;
+        inkContrast = preset.inkContrast;
+        paperLineOpacity = preset.paperLineOpacity;
+        applyNotebookVisualSettings();
+        saveToLocalStorage();
+        const names = { standard: 'Confort Standard', doux: 'Papier Doux activé', nuit: 'Mode Lecture nuit activé' };
+        showToast(names[key] || 'Confort visuel appliqué');
+      });
+    });
+
+    btnResetNbPaperStyle?.addEventListener('click', () => {
+      paperLineStep = 34;
+      paperLineOpacity = 100;
+      inkContrast = 100;
+      paperComfortPreset = 'standard';
+      paperTintMode = 'standard';
+      applyNotebookVisualSettings();
+      scheduleInlineMathConstrain();
+      saveToLocalStorage();
+      showToast('Papier et confort réinitialisés');
+    });
+
     function setRoleColor(role, color, shouldSave = true) {
-      const cssVar = ROLE_CSS_VAR_MAP[role];
-      if (!cssVar) return;
-      document.documentElement.style.setProperty(cssVar, color);
+      if (!ROLE_CSS_VAR_MAP[role]) return;
+      const cleanHex = blendHexTowardSurface(color, '#ffffff', 100);
+      nbRawRoleColors[role] = cleanHex;
+      applyNotebookInkColors();
       const groupEl = document.querySelector(`[data-role-group="${role}"]`);
       if (groupEl) {
         const dots = groupEl.querySelectorAll('.swatch-dot');
         const colorPicker = groupEl.querySelector('.role-color-picker');
         dots.forEach((d) => {
-          d.classList.toggle('active', d.getAttribute('data-color').toLowerCase() === color.toLowerCase());
+          d.classList.toggle('active', d.getAttribute('data-color').toLowerCase() === cleanHex.toLowerCase());
         });
-        if (colorPicker) colorPicker.value = color;
+        if (colorPicker) colorPicker.value = cleanHex;
       }
       if (shouldSave) saveToLocalStorage();
     }
@@ -8444,7 +9020,27 @@ flowchart TD
         dot.addEventListener('click', () => setRoleColor(role, dot.getAttribute('data-color'), true));
       });
       const colorPicker = groupEl.querySelector('.role-color-picker');
-      colorPicker?.addEventListener('input', (e) => setRoleColor(role, e.target.value, true));
+      let _colorPickerRaf = null;
+      let _pendingPickerVal = null;
+      colorPicker?.addEventListener('input', (e) => {
+        _pendingPickerVal = e.target.value;
+        if (_colorPickerRaf) return;
+        _colorPickerRaf = requestAnimationFrame(() => {
+          _colorPickerRaf = null;
+          if (_pendingPickerVal != null) {
+            setRoleColor(role, _pendingPickerVal, false);
+            scheduleSaveToLocalStorage();
+          }
+        });
+      });
+      colorPicker?.addEventListener('change', (e) => {
+        if (_colorPickerRaf) {
+          cancelAnimationFrame(_colorPickerRaf);
+          _colorPickerRaf = null;
+        }
+        clearTimeout(storageSaveDebounce);
+        setRoleColor(role, e.target.value, true);
+      });
     });
 
     // =====================================================
@@ -9032,20 +9628,62 @@ flowchart TD
       bindPress(btn, () => applyPhraseColorTag(btn.getAttribute('data-tag')));
     });
 
-    // Font Size & Line Height Sliders
+    // Font Size & Line Height Sliders (rAF-coalesced visuals + debounced save on input, immediate flush on change)
+    let _fontSizeRaf = null;
+    let _pendingFontSizeVal = null;
     fontSizeSlider.addEventListener('input', (e) => {
+      _pendingFontSizeVal = e.target.value;
+      fontSizeLabel.textContent = _pendingFontSizeVal + 'px';
+      if (!_fontSizeRaf) {
+        _fontSizeRaf = requestAnimationFrame(() => {
+          _fontSizeRaf = null;
+          if (_pendingFontSizeVal != null) {
+            document.documentElement.style.setProperty('--reader-font-size', _pendingFontSizeVal + 'px');
+            scheduleInlineMathConstrain();
+          }
+        });
+      }
+      scheduleSaveToLocalStorage();
+    });
+    fontSizeSlider.addEventListener('change', (e) => {
+      if (_fontSizeRaf) {
+        cancelAnimationFrame(_fontSizeRaf);
+        _fontSizeRaf = null;
+      }
       const val = e.target.value + 'px';
       fontSizeLabel.textContent = val;
       document.documentElement.style.setProperty('--reader-font-size', val);
       scheduleInlineMathConstrain();
+      clearTimeout(storageSaveDebounce);
       saveToLocalStorage();
     });
 
+    let _lineHeightRaf = null;
+    let _pendingLineHeightVal = null;
     lineHeightSlider.addEventListener('input', (e) => {
+      _pendingLineHeightVal = e.target.value;
+      lineHeightLabel.textContent = _pendingLineHeightVal;
+      if (!_lineHeightRaf) {
+        _lineHeightRaf = requestAnimationFrame(() => {
+          _lineHeightRaf = null;
+          if (_pendingLineHeightVal != null) {
+            document.documentElement.style.setProperty('--reader-line-height', _pendingLineHeightVal);
+            scheduleInlineMathConstrain();
+          }
+        });
+      }
+      scheduleSaveToLocalStorage();
+    });
+    lineHeightSlider.addEventListener('change', (e) => {
+      if (_lineHeightRaf) {
+        cancelAnimationFrame(_lineHeightRaf);
+        _lineHeightRaf = null;
+      }
       const val = e.target.value;
       lineHeightLabel.textContent = val;
       document.documentElement.style.setProperty('--reader-line-height', val);
       scheduleInlineMathConstrain();
+      clearTimeout(storageSaveDebounce);
       saveToLocalStorage();
     });
 
@@ -9431,8 +10069,20 @@ flowchart TD
     optSpiralRings?.addEventListener('change', (e) => { pluginState.spiralRings = e.target.checked; savePluginSettings(); applyRealisticNotebookClasses(); });
     optPageStamp?.addEventListener('change', (e) => { pluginState.pageStamp = e.target.checked; savePluginSettings(); applyRealisticNotebookClasses(); });
     optPageGuides?.addEventListener('change', (e) => { pluginState.pageGuides = e.target.checked; savePluginSettings(); applyRealisticNotebookClasses(); });
-    nbSubjectInput?.addEventListener('input', (e) => { pluginState.subject = e.target.value; savePluginSettings(); });
-    nbDateInput?.addEventListener('input', (e) => { pluginState.date = e.target.value; pluginState.dateCustomized = true; savePluginSettings(); });
+    let _pluginSaveTimer = null;
+    const schedulePluginSave = () => {
+      clearTimeout(_pluginSaveTimer);
+      _pluginSaveTimer = setTimeout(() => savePluginSettings(), 400);
+    };
+    const flushPluginSave = () => {
+      clearTimeout(_pluginSaveTimer);
+      _pluginSaveTimer = null;
+      savePluginSettings();
+    };
+    nbSubjectInput?.addEventListener('input', (e) => { pluginState.subject = e.target.value; schedulePluginSave(); });
+    nbSubjectInput?.addEventListener('change', flushPluginSave);
+    nbDateInput?.addEventListener('input', (e) => { pluginState.date = e.target.value; pluginState.dateCustomized = true; schedulePluginSave(); });
+    nbDateInput?.addEventListener('change', flushPluginSave);
 
     document.getElementById('btnSaveMacros')?.addEventListener('click', () => {
       pluginState.macrosText = customMacrosInput.value;
@@ -9561,6 +10211,9 @@ flowchart TD
     const btnImgPaperBlend = document.getElementById('btnImgPaperBlend');
     const btnImgBorderless = document.getElementById('btnImgBorderless');
     const btnImgCaption = document.getElementById('btnImgCaption');
+    const btnImgStretchMode = document.getElementById('btnImgStretchMode');
+    const imgStretchModeLabel = document.getElementById('imgStretchModeLabel');
+    const btnImgResetStretch = document.getElementById('btnImgResetStretch');
     const btnImgDelete = document.getElementById('btnImgDelete');
     const btnImgRotMinus = document.getElementById('btnImgRotMinus');
     const btnImgRotZero = document.getElementById('btnImgRotZero');
@@ -9675,6 +10328,12 @@ flowchart TD
       wrap.setAttribute('data-img-blend', st.paperBlend ? 'paper' : 'normal');
       wrap.setAttribute('data-img-borderless', st.borderless ? 'true' : 'false');
       wrap.setAttribute('data-img-caption', st.showCaption ? 'true' : 'false');
+      const isStretched = st.heightPx != null;
+      wrap.setAttribute('data-img-stretched', isStretched ? 'true' : 'false');
+      const img = wrap.querySelector('img.inktex-img');
+      if (img) {
+        img.style.height = isStretched ? `${st.heightPx}px` : '';
+      }
       if (st.widthPct != null) {
         wrap.removeAttribute('data-img-autosize');
         wrap.style.width = `${st.widthPct}%`;
@@ -9735,6 +10394,8 @@ flowchart TD
         if (key && !desired.has(key)) desired.set(key, inlineWrap);
       });
 
+      if (desired.size === 0 && freeImageLayer.childElementCount === 0) return;
+
       // Remove stale free images no longer present or no longer 'free'
       Array.from(freeImageLayer.querySelectorAll('.inktex-img-wrap[data-img-key]')).forEach(el => {
         const key = el.getAttribute('data-img-key');
@@ -9779,6 +10440,7 @@ flowchart TD
           const img = document.createElement('img');
           img.className = 'inktex-img';
           img.alt = alt;
+          img.decoding = 'async';
           if (kind === 'ext') img.setAttribute('referrerpolicy', 'no-referrer');
           img.src = resolvedSrc;
           fig.appendChild(img);
@@ -9791,7 +10453,9 @@ flowchart TD
         }
         applyWrapVisualStyle(fig, st);
       }
-      requestAnimationFrame(() => clampFreeImagesToCard());
+      if (freeImageLayer.childElementCount > 0) {
+        requestAnimationFrame(() => clampFreeImagesToCard());
+      }
     }
 
     function attachResizeHandles(wrap) {
@@ -9802,7 +10466,19 @@ flowchart TD
         h.type = 'button';
         h.className = 'inktex-img-handle inktex-img-ui no-print';
         h.setAttribute('data-corner', corner);
+        h.setAttribute('data-handle', corner);
         h.setAttribute('aria-label', `Redimensionner (${corner.toUpperCase()})`);
+        wrap.appendChild(h);
+      });
+      const edgeLabels = { n: 'haut', s: 'bas', e: 'droite', w: 'gauche' };
+      ['n', 's', 'e', 'w'].forEach(edge => {
+        const h = document.createElement('button');
+        h.type = 'button';
+        h.className = 'inktex-img-handle inktex-img-ui no-print';
+        h.setAttribute('data-edge', edge);
+        h.setAttribute('data-handle', edge);
+        h.setAttribute('aria-label', `Étirer (${edgeLabels[edge]})`);
+        h.title = 'Glisser pour étirer librement • Double-clic pour rétablir les proportions';
         wrap.appendChild(h);
       });
     }
@@ -9825,9 +10501,7 @@ flowchart TD
       });
       if (btnImgPaperBlend) {
         btnImgPaperBlend.setAttribute('aria-pressed', String(!!st.paperBlend));
-        btnImgPaperBlend.title = currentTheme === 'theme-dark'
-          ? 'Fond papier (actif en mode Cahier et Clair)'
-          : 'Fond papier : rend le fond blanc transparent sur le cahier';
+        btnImgPaperBlend.title = 'Fond papier : fond blanc transparent en modes Cahier, Clair et Dark';
       }
       if (btnImgBorderless) {
         btnImgBorderless.setAttribute('aria-pressed', String(!!st.borderless));
@@ -9835,15 +10509,26 @@ flowchart TD
       if (btnImgCaption) {
         btnImgCaption.setAttribute('aria-pressed', String(!!st.showCaption));
       }
+      if (btnImgStretchMode) {
+        btnImgStretchMode.setAttribute('aria-pressed', String(!!st.freeStretch));
+      }
+      if (imgStretchModeLabel) {
+        imgStretchModeLabel.textContent = st.freeStretch ? 'Étirer libre' : 'Proportionnel';
+      }
+      if (btnImgResetStretch) {
+        btnImgResetStretch.classList.toggle('hidden', st.heightPx == null);
+      }
       if (imgWidthBadge) {
+        let pctLabel = 'Auto';
         if (st.widthPct != null) {
-          imgWidthBadge.textContent = `${Math.round(st.widthPct)}%`;
+          pctLabel = `${Math.round(st.widthPct)}%`;
         } else if (wrap && readerOutput?.clientWidth) {
           const pct = Math.max(15, Math.min(100, Math.round((wrap.offsetWidth / readerOutput.clientWidth) * 100)));
-          imgWidthBadge.textContent = `${pct}%`;
-        } else {
-          imgWidthBadge.textContent = 'Auto';
+          pctLabel = `${pct}%`;
         }
+        imgWidthBadge.textContent = st.heightPx != null
+          ? `${pctLabel} × ${Math.round(st.heightPx)}px`
+          : pctLabel;
       }
       if (imgFreeControlsRow) {
         const isFree = st.layout === 'free';
@@ -9851,6 +10536,25 @@ flowchart TD
         if (imgRotSlider) imgRotSlider.value = String(st.rotation || 0);
         if (imgRotBadge) imgRotBadge.textContent = `${st.rotation || 0}°`;
       }
+    }
+
+    const mainHeaderEl = document.querySelector('body > header');
+    const mobileViewSwitcherEl = document.getElementById('mobileViewSwitcher');
+    let _cachedSafeTopInset = null;
+    function getCachedSafeTopInset() {
+      if (_cachedSafeTopInset === null) {
+        _cachedSafeTopInset = mainHeaderEl ? (parseFloat(getComputedStyle(mainHeaderEl).paddingTop) || 0) : 0;
+      }
+      return _cachedSafeTopInset;
+    }
+
+    let _posToolbarRaf = null;
+    function schedulePositionImageToolbar() {
+      if (_posToolbarRaf || !selectedImageKey) return;
+      _posToolbarRaf = requestAnimationFrame(() => {
+        _posToolbarRaf = null;
+        if (selectedImageKey) positionImageToolbar();
+      });
     }
 
     function positionImageToolbar() {
@@ -9880,7 +10584,7 @@ flowchart TD
       const maxLeft = Math.max(vpOffX + 8, vpOffX + vpW - tbW - 8);
       const left = Math.max(vpOffX + 8, Math.min(maxLeft, rect.left + rect.width / 2 - tbW / 2));
 
-      const headerRect = document.querySelector('body > header')?.getBoundingClientRect();
+      const headerRect = mainHeaderEl?.getBoundingClientRect();
       const topSafe = Math.max(vpOffY + 60, headerRect ? Math.ceil(headerRect.bottom) + 8 : 60);
       let bottomObstacleTop = vpOffY + vpH;
       if (document.body.classList.contains('notebook-ribbon-open') && notebookCustomBar && !notebookCustomBar.classList.contains('hidden') && !notebookCustomBar.classList.contains('ribbon-collapsed')) {
@@ -9889,13 +10593,10 @@ flowchart TD
           bottomObstacleTop = Math.min(bottomObstacleTop, dockRect.top);
         }
       }
-      if (vpW < 1024) {
-        const mobNav = document.getElementById('mobileViewSwitcher');
-        if (mobNav) {
-          const mobRect = mobNav.getBoundingClientRect();
-          if (mobRect.height > 0 && mobRect.top < vpOffY + vpH) {
-            bottomObstacleTop = Math.min(bottomObstacleTop, mobRect.top);
-          }
+      if (vpW < 1024 && mobileViewSwitcherEl) {
+        const mobRect = mobileViewSwitcherEl.getBoundingClientRect();
+        if (mobRect.height > 0 && mobRect.top < vpOffY + vpH) {
+          bottomObstacleTop = Math.min(bottomObstacleTop, mobRect.top);
         }
       }
       const bottomSafe = Math.max(16, vpOffY + vpH - bottomObstacleTop + 10);
@@ -9923,14 +10624,17 @@ flowchart TD
       if (!imgKey) return;
       const wrap = findImageWrapByKey(imgKey);
       if (!wrap) return;
+      const alreadySelected = selectedImageKey === imgKey && wrap.classList.contains('inktex-img-selected') && !!wrap.querySelector('.inktex-img-handle');
       selectedImageKey = imgKey;
-      stripSelectionDecorations(readerCard);
-      wrap.classList.add('inktex-img-selected');
-      attachResizeHandles(wrap);
+      if (!alreadySelected) {
+        stripSelectionDecorations(readerCard);
+        wrap.classList.add('inktex-img-selected');
+        attachResizeHandles(wrap);
+      }
       if (floatingPenPopup) floatingPenPopup.classList.add('hidden');
       if (typeof closeV2Popovers === 'function') closeV2Popovers();
       syncImageToolbarUI();
-      if (window.lucide) lucide.createIcons({ nodes: [imageFloatingToolbar] });
+      if (window.lucide && imageFloatingToolbar.querySelector('i[data-lucide]')) lucide.createIcons({ nodes: [imageFloatingToolbar] });
       positionImageToolbar();
     }
 
@@ -9968,6 +10672,7 @@ flowchart TD
     // 1. Click / Tap Selection inside #readerCard
     readerCard?.addEventListener('click', (e) => {
       if (Date.now() < ignoreImageOutsideClickUntil) return;
+      if (e.target.closest?.('.inktex-img-handle')) return;
       const wrap = e.target.closest?.('.inktex-img-wrap[data-img-key]');
       if (!wrap || wrap.style.display === 'none') return;
       const key = wrap.getAttribute('data-img-key');
@@ -9981,6 +10686,23 @@ flowchart TD
     });
 
     readerCard?.addEventListener('dblclick', (e) => {
+      const edgeHandle = e.target.closest?.('.inktex-img-handle[data-edge]');
+      if (edgeHandle) {
+        const wrap = edgeHandle.closest('.inktex-img-wrap[data-img-key]');
+        const key = wrap?.getAttribute('data-img-key');
+        if (wrap && key) {
+          e.preventDefault();
+          e.stopPropagation();
+          const updated = updateImageStyle(key, { heightPx: null }, true);
+          applyWrapVisualStyle(wrap, updated);
+          if (updated.layout === 'free') clampFreeImagesToCard();
+          syncImageToolbarUI();
+          positionImageToolbar();
+          saveToLocalStorage();
+          showToast('Proportions d’origine rétablies');
+        }
+        return;
+      }
       if (e.target.closest?.('.inktex-img-caption, .inktex-img-handle')) return;
       const wrap = e.target.closest?.('.inktex-img-wrap[data-img-key]');
       if (!wrap || wrap.style.display === 'none') return;
@@ -9992,13 +10714,22 @@ flowchart TD
       openImageCropModal(key);
     });
 
-    // 2. Pointer Events: Corner Resize & Free-Drag Movement (Mouse, Touch & Apple Pencil)
+    // 2. Pointer Events: 8-Handle Resize / Free Stretch & Free-Drag Movement (Mouse, Touch & Apple Pencil, rAF-coalesced)
     let activeImageDrag = null;
+    let imageDragRaf = null;
+    let pendingImagePointerEvent = null;
+
+    function cancelPendingImageDragRaf() {
+      if (imageDragRaf) {
+        cancelAnimationFrame(imageDragRaf);
+        imageDragRaf = null;
+      }
+    }
 
     readerCard?.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       if (e.target.closest?.('.inktex-img-caption')) return;
-      const handle = e.target.closest?.('.inktex-img-handle[data-corner]');
+      const handle = e.target.closest?.('.inktex-img-handle[data-handle]');
       if (handle) {
         const wrap = handle.closest('.inktex-img-wrap[data-img-key]');
         if (!wrap) return;
@@ -10006,8 +10737,12 @@ flowchart TD
         const st = getImageStyle(imgKey);
         const containerEl = st.layout === 'free' ? readerCard : (wrap.parentElement || readerOutput);
         const containerW = Math.max(120, containerEl?.clientWidth || readerCard.clientWidth || 320);
-        const startW = Math.max(40, wrap.offsetWidth);
-        const startWPct = st.widthPct != null ? st.widthPct : Math.max(15, Math.min(100, (startW / containerW) * 100));
+        const imgEl = wrap.querySelector('img.inktex-img');
+        const startW = Math.max(48, wrap.offsetWidth);
+        const startImgH = Math.max(48, imgEl?.offsetHeight || wrap.offsetHeight || 120);
+        const startWPct = st.widthPct != null ? st.widthPct : Math.max(15, Math.min(100, Math.round((startW / containerW) * 1000) / 10));
+        const maxImgH = Math.min(1400, Math.max(600, readerCard.scrollHeight || 900));
+        const handleCode = handle.getAttribute('data-handle');
         e.preventDefault();
         e.stopPropagation();
         const sel = window.getSelection();
@@ -10018,18 +10753,27 @@ flowchart TD
           targetEl: handle,
           pointerId: e.pointerId,
           wrap,
+          imgEl,
           imgKey,
-          corner: handle.getAttribute('data-corner'),
+          handle: handleCode,
+          isEdge: ['n', 's', 'e', 'w'].includes(handleCode),
           startX: e.clientX,
           startY: e.clientY,
           startW,
+          startImgH,
           startWPct,
+          startHeightPx: st.heightPx,
           startXPct: st.xPct,
+          startYPx: st.yPx,
           containerW,
+          maxImgH,
           rotRad: ((st.rotation || 0) * Math.PI) / 180,
           isFree: st.layout === 'free',
+          freeStretch: !!st.freeStretch,
           latestWPct: startWPct,
+          latestHeightPx: st.heightPx,
           latestXPct: st.xPct,
+          latestYPx: st.yPx,
           moved: false
         };
         imageFloatingToolbar?.classList.add('inktex-toolbar-dragging');
@@ -10074,7 +10818,7 @@ flowchart TD
       }
     });
 
-    function onActiveImagePointerMove(e) {
+    function applyActiveImagePointerFrame(e) {
       if (!activeImageDrag || e.pointerId !== activeImageDrag.pointerId) return;
       const d = activeImageDrag;
       const rawDx = e.clientX - d.startX;
@@ -10086,24 +10830,96 @@ flowchart TD
       }
       if (d.mode === 'resize') {
         const localDx = rawDx * Math.cos(d.rotRad) + rawDy * Math.sin(d.rotRad);
-        const isRight = d.corner === 'ne' || d.corner === 'se';
-        const signedDelta = isRight ? localDx : -localDx;
-        const nextW = Math.max(40, Math.min(d.containerW, d.startW + signedDelta));
-        const nextPct = Math.max(15, Math.min(100, Math.round((nextW / d.containerW) * 1000) / 10));
-        d.latestWPct = nextPct;
-        d.wrap.removeAttribute('data-img-autosize');
-        d.wrap.style.width = `${nextPct}%`;
-        if (d.isFree) {
-          const maxX = Math.max(0, 100 - nextPct);
-          let nextX = d.startXPct;
-          if (!isRight) {
-            nextX = d.startXPct + (d.startWPct - nextPct);
+        const localDy = -rawDx * Math.sin(d.rotRad) + rawDy * Math.cos(d.rotRad);
+        const minW = Math.max(48, Math.ceil(d.containerW * 0.15));
+
+        if (d.handle === 'e' || d.handle === 'w') {
+          const isRight = d.handle === 'e';
+          const signedDx = isRight ? localDx : -localDx;
+          const nextW = Math.max(minW, Math.min(d.containerW, d.startW + signedDx));
+          const nextPct = Math.max(15, Math.min(100, Math.round((nextW / d.containerW) * 1000) / 10));
+          const lockedH = Math.max(48, Math.min(d.maxImgH, Math.round(d.startImgH)));
+          d.latestWPct = nextPct;
+          d.latestHeightPx = lockedH;
+          d.wrap.removeAttribute('data-img-autosize');
+          d.wrap.setAttribute('data-img-stretched', 'true');
+          d.wrap.style.width = `${nextPct}%`;
+          if (d.imgEl) d.imgEl.style.height = `${lockedH}px`;
+          if (d.isFree && !isRight) {
+            const maxX = Math.max(0, 100 - nextPct);
+            const nextX = Math.max(0, Math.min(maxX, Math.round((d.startXPct + (d.startWPct - nextPct)) * 10) / 10));
+            d.latestXPct = nextX;
+            d.wrap.style.left = `${nextX}%`;
           }
-          nextX = Math.max(0, Math.min(maxX, Math.round(nextX * 10) / 10));
-          d.latestXPct = nextX;
-          d.wrap.style.left = `${nextX}%`;
+        } else if (d.handle === 'n' || d.handle === 's') {
+          const isBottom = d.handle === 's';
+          const signedDy = isBottom ? localDy : -localDy;
+          let nextH = Math.max(48, Math.min(d.maxImgH, Math.round(d.startImgH + signedDy)));
+          if (d.isFree && !isBottom) {
+            let nextY = Math.round(d.startYPx + (d.startImgH - nextH));
+            if (nextY < 0) {
+              nextY = 0;
+              nextH = Math.max(48, Math.min(d.maxImgH, Math.round(d.startYPx + d.startImgH)));
+            }
+            d.latestYPx = nextY;
+            d.wrap.style.top = `${nextY}px`;
+          }
+          d.latestWPct = d.startWPct;
+          d.latestHeightPx = nextH;
+          d.wrap.removeAttribute('data-img-autosize');
+          d.wrap.setAttribute('data-img-stretched', 'true');
+          d.wrap.style.width = `${d.startWPct}%`;
+          if (d.imgEl) d.imgEl.style.height = `${nextH}px`;
+        } else {
+          const isRight = d.handle === 'ne' || d.handle === 'se';
+          const isBottom = d.handle === 'sw' || d.handle === 'se';
+          const isFreeCorner = d.freeStretch !== !!e.shiftKey;
+          const signedDx = isRight ? localDx : -localDx;
+          const nextW = Math.max(minW, Math.min(d.containerW, d.startW + signedDx));
+          const nextPct = Math.max(15, Math.min(100, Math.round((nextW / d.containerW) * 1000) / 10));
+          d.latestWPct = nextPct;
+          d.wrap.removeAttribute('data-img-autosize');
+          d.wrap.style.width = `${nextPct}%`;
+
+          if (isFreeCorner) {
+            const signedDy = isBottom ? localDy : -localDy;
+            let nextH = Math.max(48, Math.min(d.maxImgH, Math.round(d.startImgH + signedDy)));
+            if (d.isFree && !isBottom) {
+              let nextY = Math.round(d.startYPx + (d.startImgH - nextH));
+              if (nextY < 0) {
+                nextY = 0;
+                nextH = Math.max(48, Math.min(d.maxImgH, Math.round(d.startYPx + d.startImgH)));
+              }
+              d.latestYPx = nextY;
+              d.wrap.style.top = `${nextY}px`;
+            }
+            d.latestHeightPx = nextH;
+            d.wrap.setAttribute('data-img-stretched', 'true');
+            if (d.imgEl) d.imgEl.style.height = `${nextH}px`;
+          } else if (d.startHeightPx != null) {
+            const scaledH = Math.max(48, Math.min(d.maxImgH, Math.round(d.startImgH * (nextW / d.startW))));
+            d.latestHeightPx = scaledH;
+            d.wrap.setAttribute('data-img-stretched', 'true');
+            if (d.imgEl) d.imgEl.style.height = `${scaledH}px`;
+          } else {
+            d.latestHeightPx = null;
+            d.wrap.setAttribute('data-img-stretched', 'false');
+            if (d.imgEl) d.imgEl.style.height = '';
+          }
+
+          if (d.isFree && !isRight) {
+            const maxX = Math.max(0, 100 - nextPct);
+            const nextX = Math.max(0, Math.min(maxX, Math.round((d.startXPct + (d.startWPct - nextPct)) * 10) / 10));
+            d.latestXPct = nextX;
+            d.wrap.style.left = `${nextX}%`;
+          }
         }
-        if (imgWidthBadge) imgWidthBadge.textContent = `${Math.round(nextPct)}%`;
+
+        if (imgWidthBadge) {
+          imgWidthBadge.textContent = d.latestHeightPx != null
+            ? `${Math.round(d.latestWPct)}% × ${Math.round(d.latestHeightPx)}px`
+            : `${Math.round(d.latestWPct)}%`;
+        }
       } else if (d.mode === 'move') {
         const maxLeftPx = Math.max(0, d.cardW - d.elW);
         let candLeftPx = Math.max(0, Math.min(maxLeftPx, (d.startXPct / 100) * d.cardW + rawDx));
@@ -10169,9 +10985,33 @@ flowchart TD
       }
     }
 
+    function onActiveImagePointerMove(e) {
+      if (!activeImageDrag || e.pointerId !== activeImageDrag.pointerId) return;
+      pendingImagePointerEvent = {
+        pointerId: e.pointerId,
+        clientX: e.clientX,
+        clientY: e.clientY,
+        shiftKey: !!e.shiftKey,
+        altKey: !!e.altKey
+      };
+      if (imageDragRaf) return;
+      imageDragRaf = requestAnimationFrame(() => {
+        imageDragRaf = null;
+        if (!activeImageDrag || !pendingImagePointerEvent) return;
+        const ev = pendingImagePointerEvent;
+        pendingImagePointerEvent = null;
+        applyActiveImagePointerFrame(ev);
+      });
+    }
+
     function finishActiveImageDrag(e) {
       if (!activeImageDrag) return;
       if (e && e.pointerId !== undefined && e.pointerId !== activeImageDrag.pointerId) return;
+      cancelPendingImageDragRaf();
+      if (e?.type === 'pointerup' && pendingImagePointerEvent) {
+        applyActiveImagePointerFrame(pendingImagePointerEvent);
+      }
+      pendingImagePointerEvent = null;
       const d = activeImageDrag;
       activeImageDrag = null;
       hideSnapGuides();
@@ -10180,7 +11020,13 @@ flowchart TD
       if (d.moved) {
         ignoreImageOutsideClickUntil = Date.now() + 120;
         if (d.mode === 'resize') {
-          updateImageStyle(d.imgKey, d.isFree ? { widthPct: d.latestWPct, xPct: d.latestXPct } : { widthPct: d.latestWPct }, false);
+          const resizePatch = { widthPct: d.latestWPct, heightPx: d.latestHeightPx };
+          if (d.isFree) {
+            resizePatch.xPct = d.latestXPct;
+            resizePatch.yPx = d.latestYPx;
+          }
+          updateImageStyle(d.imgKey, resizePatch, true);
+          if (d.isFree) clampFreeImagesToCard();
         } else if (d.mode === 'move') {
           updateImageStyle(d.imgKey, { xPct: d.latestXPct, yPx: d.latestYPx }, false);
         }
@@ -10190,16 +11036,13 @@ flowchart TD
       positionImageToolbar();
     }
 
-    window.addEventListener('pointermove', onActiveImagePointerMove);
+    window.addEventListener('pointermove', onActiveImagePointerMove, { passive: true });
     window.addEventListener('pointerup', finishActiveImageDrag);
     window.addEventListener('pointercancel', finishActiveImageDrag);
     readerCard?.addEventListener('lostpointercapture', finishActiveImageDrag);
     if (window.visualViewport) {
-      const repositionToolbarOnVp = () => {
-        if (selectedImageKey) positionImageToolbar();
-      };
-      window.visualViewport.addEventListener('resize', repositionToolbarOnVp, { passive: true });
-      window.visualViewport.addEventListener('scroll', repositionToolbarOnVp, { passive: true });
+      window.visualViewport.addEventListener('resize', schedulePositionImageToolbar, { passive: true });
+      window.visualViewport.addEventListener('scroll', schedulePositionImageToolbar, { passive: true });
     }
 
     // Arrow key nudging for selected free-drag image
@@ -10271,7 +11114,7 @@ flowchart TD
       setSelectedImageLayout('center');
     });
 
-    function setSelectedImageRotation(angleDeg) {
+    function setSelectedImageRotation(angleDeg, deferSave = true) {
       if (!selectedImageKey) return;
       const clamped = Math.max(-180, Math.min(180, Math.round(angleDeg)));
       const st = updateImageStyle(selectedImageKey, { rotation: clamped }, false);
@@ -10279,25 +11122,47 @@ flowchart TD
       if (wrap) applyWrapVisualStyle(wrap, st);
       syncImageToolbarUI();
       positionImageToolbar();
-      scheduleSaveToLocalStorage();
+      if (deferSave) {
+        scheduleSaveToLocalStorage();
+      } else {
+        clearTimeout(storageSaveDebounce);
+        saveToLocalStorage();
+      }
     }
 
     btnImgRotMinus?.addEventListener('click', (e) => {
       e.stopPropagation();
       if (!selectedImageKey) return;
-      setSelectedImageRotation((getImageStyle(selectedImageKey).rotation || 0) - 15);
+      setSelectedImageRotation((getImageStyle(selectedImageKey).rotation || 0) - 15, false);
     });
     btnImgRotPlus?.addEventListener('click', (e) => {
       e.stopPropagation();
       if (!selectedImageKey) return;
-      setSelectedImageRotation((getImageStyle(selectedImageKey).rotation || 0) + 15);
+      setSelectedImageRotation((getImageStyle(selectedImageKey).rotation || 0) + 15, false);
     });
     btnImgRotZero?.addEventListener('click', (e) => {
       e.stopPropagation();
-      setSelectedImageRotation(0);
+      setSelectedImageRotation(0, false);
     });
+    let _imgRotRaf = null;
+    let _pendingImgRotVal = null;
     imgRotSlider?.addEventListener('input', (e) => {
-      setSelectedImageRotation(Number(e.target.value));
+      _pendingImgRotVal = Number(e.target.value);
+      if (imgRotBadge) imgRotBadge.textContent = `${Math.round(_pendingImgRotVal)}°`;
+      if (_imgRotRaf) return;
+      _imgRotRaf = requestAnimationFrame(() => {
+        _imgRotRaf = null;
+        if (_pendingImgRotVal != null) {
+          setSelectedImageRotation(_pendingImgRotVal, true);
+        }
+      });
+    });
+    imgRotSlider?.addEventListener('change', (e) => {
+      if (_imgRotRaf) {
+        cancelAnimationFrame(_imgRotRaf);
+        _imgRotRaf = null;
+      }
+      setSelectedImageRotation(Number(e.target.value), false);
     });
 
     btnImgBringForward?.addEventListener('click', (e) => {
@@ -10331,7 +11196,7 @@ flowchart TD
       if (wrap) applyWrapVisualStyle(wrap, updated);
       syncImageToolbarUI();
       saveToLocalStorage();
-      showToast(nextBlend ? 'Fond papier activé (idéal en mode Cahier/Clair)' : 'Fond papier désactivé');
+      showToast(nextBlend ? 'Fond papier activé (Cahier, Clair & Dark)' : 'Fond papier désactivé');
     });
 
     btnImgBorderless?.addEventListener('click', (e) => {
@@ -10523,6 +11388,32 @@ flowchart TD
       showToast(nextShow ? 'Légende activée (cliquez pour modifier)' : 'Légende masquée');
     });
 
+    btnImgStretchMode?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!selectedImageKey) return;
+      const cur = getImageStyle(selectedImageKey);
+      const nextFreeStretch = !cur.freeStretch;
+      updateImageStyle(selectedImageKey, { freeStretch: nextFreeStretch }, false);
+      syncImageToolbarUI();
+      saveToLocalStorage();
+      showToast(nextFreeStretch ? 'Étirer libre activé sur les coins' : 'Redimensionnement proportionnel des coins');
+    });
+
+    btnImgResetStretch?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!selectedImageKey) return;
+      const wrap = findImageWrapByKey(selectedImageKey);
+      const updated = updateImageStyle(selectedImageKey, { heightPx: null }, true);
+      if (wrap) {
+        applyWrapVisualStyle(wrap, updated);
+        if (updated.layout === 'free') clampFreeImagesToCard();
+      }
+      syncImageToolbarUI();
+      positionImageToolbar();
+      saveToLocalStorage();
+      showToast('Proportions rétablies');
+    });
+
     btnImgDelete?.addEventListener('click', (e) => {
       e.stopPropagation();
       if (!selectedImageKey) return;
@@ -10583,6 +11474,18 @@ flowchart TD
       return { canvas: c, fullW: dims.w, fullH: dims.h };
     }
 
+    const cropAspectBtns = Array.from(imageCropModal?.querySelectorAll('.crop-aspect-btn') || []);
+    function syncCropControlsUI() {
+      if (!cropSession) return;
+      if (btnCropFlipH) btnCropFlipH.setAttribute('aria-pressed', String(!!cropSession.flipH));
+      for (let i = 0; i < cropAspectBtns.length; i++) {
+        const b = cropAspectBtns[i];
+        const val = b.getAttribute('data-crop-aspect');
+        const active = (cropSession.aspect === null && val === 'free') || (cropSession.aspect !== null && Math.abs(parseFloat(val) - cropSession.aspect) < 0.01);
+        b.setAttribute('aria-pressed', String(active));
+      }
+    }
+
     function updateCropBoxDOM() {
       if (!cropSession || !cropBox) return;
       const { x, y, w, h, fullW, fullH } = cropSession;
@@ -10597,12 +11500,6 @@ flowchart TD
         if (cropDimsLabel) cropDimsLabel.textContent = `${pxW} × ${pxH} px (${Math.round(w * 100)}% × ${Math.round(h * 100)}%)`;
         if (cropFooterDims) cropFooterDims.textContent = `${pxW} × ${pxH} px`;
       }
-      if (btnCropFlipH) btnCropFlipH.setAttribute('aria-pressed', String(!!cropSession.flipH));
-      imageCropModal?.querySelectorAll('.crop-aspect-btn').forEach(b => {
-        const val = b.getAttribute('data-crop-aspect');
-        const active = (cropSession.aspect === null && val === 'free') || (cropSession.aspect !== null && Math.abs(parseFloat(val) - cropSession.aspect) < 0.01);
-        b.setAttribute('aria-pressed', String(active));
-      });
     }
 
     function drawCropStage() {
@@ -10639,6 +11536,7 @@ flowchart TD
       }
       cropSession.dispW = dispW;
       cropSession.dispH = dispH;
+      syncCropControlsUI();
       updateCropBoxDOM();
     }
 
@@ -10661,6 +11559,7 @@ flowchart TD
         cropSession.x = Math.max(0, Math.min(1 - nw, cx - nw / 2));
         cropSession.y = Math.max(0, Math.min(1 - nh, cy - nh / 2));
       }
+      syncCropControlsUI();
       updateCropBoxDOM();
     }
 
@@ -10749,7 +11648,7 @@ flowchart TD
       if (btnCropApply) {
         try { btnCropApply.focus({ preventScroll: true }); } catch (e) {}
       }
-      if (window.lucide) lucide.createIcons({ nodes: [imageCropModal] });
+      if (window.lucide && imageCropModal.querySelector('i[data-lucide]')) lucide.createIcons({ nodes: [imageCropModal] });
       requestAnimationFrame(() => drawCropStage());
     }
 
@@ -10778,12 +11677,24 @@ flowchart TD
       });
     }
 
+    let cropDragRaf = null;
+    let pendingCropPointer = null;
+
+    function cancelPendingCropDragRaf() {
+      if (cropDragRaf) {
+        cancelAnimationFrame(cropDragRaf);
+        cropDragRaf = null;
+      }
+    }
+
     imageCropModal?.addEventListener('close', () => {
+      cancelPendingCropDragRaf();
+      pendingCropPointer = null;
       activeCropDrag = null;
       imageCropModal.returnValue = '';
     });
 
-    // Pointer Events for Crop Box Pan + 8 Handles
+    // Pointer Events for Crop Box Pan + 8 Handles (rAF-coalesced)
     cropBox?.addEventListener('pointerdown', (e) => {
       if (!cropSession || (e.button !== 0 && e.pointerType === 'mouse')) return;
       const handle = e.target.closest?.('.inktex-crop-handle[data-crop-handle]');
@@ -10805,7 +11716,7 @@ flowchart TD
       };
     });
 
-    window.addEventListener('pointermove', (e) => {
+    function applyCropPointerFrame(e) {
       if (!activeCropDrag || !cropSession || e.pointerId !== activeCropDrag.pointerId) return;
       const d = activeCropDrag;
       const dispW = Math.max(80, cropSession.dispW);
@@ -10882,11 +11793,33 @@ flowchart TD
       cropSession.w = Math.max(minW, Math.min(1 - cropSession.x, x1 - cropSession.x));
       cropSession.h = Math.max(minH, Math.min(1 - cropSession.y, y1 - cropSession.y));
       updateCropBoxDOM();
-    });
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if (!activeCropDrag || !cropSession || e.pointerId !== activeCropDrag.pointerId) return;
+      pendingCropPointer = {
+        pointerId: e.pointerId,
+        clientX: e.clientX,
+        clientY: e.clientY
+      };
+      if (cropDragRaf) return;
+      cropDragRaf = requestAnimationFrame(() => {
+        cropDragRaf = null;
+        if (!activeCropDrag || !cropSession || !pendingCropPointer) return;
+        const ev = pendingCropPointer;
+        pendingCropPointer = null;
+        applyCropPointerFrame(ev);
+      });
+    }, { passive: true });
 
     function finishActiveCropDrag(e) {
       if (!activeCropDrag) return;
       if (e && e.pointerId !== undefined && e.pointerId !== activeCropDrag.pointerId) return;
+      cancelPendingCropDragRaf();
+      if (e?.type === 'pointerup' && pendingCropPointer) {
+        applyCropPointerFrame(pendingCropPointer);
+      }
+      pendingCropPointer = null;
       activeCropDrag = null;
     }
     window.addEventListener('pointerup', finishActiveCropDrag);
@@ -11011,6 +11944,9 @@ flowchart TD
         cropSession.entryRef.naturalWidth = sw;
         cropSession.entryRef.naturalHeight = sh;
         if (cropSession.localId) saveLocalImageToDb(cropSession.localId, cropSession.entryRef);
+        if (targetKey && imageStyleStore.has(targetKey)) {
+          updateImageStyle(targetKey, { heightPx: null }, false);
+        }
       } else if (cropSession.kind === 'ext') {
         // Store cropped dataUrl directly for CORS-friendly external images in session
         localImageSeq++;
@@ -11030,7 +11966,7 @@ flowchart TD
         if (occ) {
           const prevSt = getImageStyle(targetKey);
           const newKey = `local:${newId}`;
-          imageStyleStore.set(newKey, { ...prevSt });
+          imageStyleStore.set(newKey, normalizeImageStyle({ ...prevSt, heightPx: null }));
           selectedImageKey = newKey;
           replaceEditorRange(occ.start, occ.end, `![${origAlt}](inktex-img://${newId})`, occ.start, occ.start, true);
         }
@@ -11301,15 +12237,24 @@ flowchart TD
       // Flush pending or previously hidden Mermaid diagrams now that readerContainer has real layout geometry
       await flushHiddenPreviewDeferredWork();
       await flushPendingMermaid();
+      const liveImgs = Array.from(readerCard.querySelectorAll('img.inktex-img'));
+      if (liveImgs.length > 0) {
+        await Promise.all(liveImgs.map(img => {
+          img.loading = 'eager';
+          return typeof img.decode === 'function' ? img.decode().catch(() => {}) : Promise.resolve();
+        }));
+      }
 
       const bgColor = !includeBg
         ? '#ffffff'
         : (currentTheme === 'theme-dark'
           ? '#12141a'
           : (currentTheme === 'theme-notebook'
-            ? (readerCard.classList.contains('paper-parchemin')
-              ? '#f8f1dc'
-              : (readerCard.classList.contains('paper-vierge') ? '#ffffff' : '#fdfbf7'))
+            ? (typeof getActiveNotebookPaperBg === 'function'
+              ? getActiveNotebookPaperBg()
+              : (readerCard.classList.contains('paper-parchemin')
+                ? '#f8f1dc'
+                : (readerCard.classList.contains('paper-vierge') ? '#ffffff' : '#fdfbf7')))
             : '#ffffff'));
 
       const cardRect = readerCard.getBoundingClientRect();
@@ -12102,7 +13047,7 @@ flowchart TD
   <title>${escapeHtml(exportFilename.value || 'Notes InkTeX')}</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 ${extraFontLinks ? extraFontLinks + '\n' : ''}  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
-${hasCodeBlocks ? '  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">\n' : ''}  <style>
+${hasCodeBlocks ? '  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/atom-one-dark.min.css">\n' : ''}  <style>
     *, *::before, *::after { box-sizing: border-box; }
     ${coreCss}
     :root {
@@ -12114,6 +13059,19 @@ ${hasCodeBlocks ? '  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/a
       --nb-text-color: ${rootStyle.getPropertyValue('--nb-text-color') || '#1e293b'};
       --nb-bold-color: ${rootStyle.getPropertyValue('--nb-bold-color') || '#1850b8'};
       --nb-math-color: ${rootStyle.getPropertyValue('--nb-math-color') || '#1b7a34'};
+      --nb-paper-bg: ${rootStyle.getPropertyValue('--nb-paper-bg') || '#fdfbf7'};
+      --nb-elevated-bg: ${rootStyle.getPropertyValue('--nb-elevated-bg') || 'rgba(120, 96, 62, 0.06)'};
+      --paper-line-step: ${rootStyle.getPropertyValue('--paper-line-step') || '34px'};
+      --paper-line-stop: ${rootStyle.getPropertyValue('--paper-line-stop') || '33px'};
+      --paper-seyes-sub-step: ${rootStyle.getPropertyValue('--paper-seyes-sub-step') || '8.5px'};
+      --paper-seyes-sub-stop: ${rootStyle.getPropertyValue('--paper-seyes-sub-stop') || '7.5px'};
+      --paper-grid-step: ${rootStyle.getPropertyValue('--paper-grid-step') || '24px'};
+      --paper-grid-stop: ${rootStyle.getPropertyValue('--paper-grid-stop') || '23px'};
+      --paper-dot-step: ${rootStyle.getPropertyValue('--paper-dot-step') || '23px'};
+      --paper-line-color: ${rootStyle.getPropertyValue('--paper-line-color') || 'rgba(147, 197, 253, 0.45)'};
+      --paper-subline-color: ${rootStyle.getPropertyValue('--paper-subline-color') || 'rgba(147, 197, 253, 0.25)'};
+      --paper-seyes-vert-color: ${rootStyle.getPropertyValue('--paper-seyes-vert-color') || 'rgba(99, 102, 241, 0.16)'};
+      --paper-margin-color: ${rootStyle.getPropertyValue('--paper-margin-color') || 'rgba(239, 68, 68, 0.42)'};
     }
     body { margin: 0; padding: 2rem 1rem; background: ${includeBg ? '#0a0b0e' : '#f1f5f9'}; display: flex; justify-content: center; }
     .reader-card { max-width: ${maxW}px; width: 100%; padding: 3rem; border-radius: 1rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.28); }
@@ -12533,8 +13491,7 @@ ${texLines.join('\n')}
       let left = alignRight ? (rect.right - popW) : rect.left;
       left = Math.max(pad, Math.min(vw - popW - pad, left));
 
-      const headerEl = document.querySelector('body > header');
-      const safeTopInset = headerEl ? (parseFloat(getComputedStyle(headerEl).paddingTop) || 0) : 0;
+      const safeTopInset = getCachedSafeTopInset();
       const topPad = pad + safeTopInset;
       let top = rect.bottom + 8;
       if (top + popH > vh - pad && rect.top - popH - 8 >= topPad) {
@@ -12850,6 +13807,7 @@ ${texLines.join('\n')}
         if (data.theme && ['theme-dark', 'theme-light', 'theme-notebook'].includes(data.theme)) {
           applyThemeSelection(data.theme, false);
         }
+        if (typeof applyNotebookVisualSettings === 'function') applyNotebookVisualSettings();
 
         lastRenderedHtml = null;
         updateReader(false, false);
@@ -12878,7 +13836,7 @@ ${texLines.join('\n')}
 
     // Initialize on Page Load
     window.addEventListener('DOMContentLoaded', async () => {
-      if (window.lucide) lucide.createIcons();
+      if (window.lucide && document.querySelector('i[data-lucide]')) lucide.createIcons();
       loadPluginSettings();
       loadExportPrefs();
       applyRealisticNotebookClasses();
@@ -12889,6 +13847,7 @@ ${texLines.join('\n')}
       const restored = restoreFromLocalStorage();
       if (!restored) {
         rawInput.value = DEFAULT_SHOWCASE_TEXT;
+        if (typeof applyNotebookVisualSettings === 'function') applyNotebookVisualSettings();
       }
       collectReferencedLocalImageIds();
       let idbAlreadyHydrated = false;
@@ -12916,7 +13875,10 @@ ${texLines.join('\n')}
         }
       }).catch(() => {});
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => scheduleInlineMathConstrain()).catch(() => {});
+        document.fonts.ready.then(() => {
+          _fontsReadyCount++;
+          scheduleInlineMathConstrain();
+        }).catch(() => {});
       }
 
       removeNetlifyBadges();
