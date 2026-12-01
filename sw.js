@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'inktex-studio-v10';
+const CACHE_VERSION = 'inktex-studio-v11';
 const APP_SHELL_URLS = [
   './',
   './index.html',
