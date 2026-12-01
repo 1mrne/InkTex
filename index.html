@@ -1519,6 +1519,74 @@
       display: none !important;
     }
 
+    /* Magnetic Snap Alignment Guides Overlay (Libre mode) */
+    #snapGuidesLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+      z-index: 45;
+    }
+    .inktex-snap-line {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 0 0.5px rgba(56, 189, 248, 0.25);
+    }
+    .inktex-snap-line-v {
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      transform: translateX(-0.5px);
+    }
+    .inktex-snap-line-h {
+      left: 0;
+      right: 0;
+      height: 1px;
+      transform: translateY(-0.5px);
+    }
+
+    /* Optional Handwritten / Clean Image Caption */
+    .inktex-img-caption {
+      display: block;
+      margin-top: 0.45em;
+      padding: 0.15em 0.35em;
+      text-align: center;
+      font-size: 0.86em;
+      line-height: 1.4;
+      color: var(--text-muted);
+      font-style: italic;
+      border-radius: 0.35rem;
+      cursor: text;
+      outline: none;
+      word-break: break-word;
+      -webkit-user-select: text;
+      user-select: text;
+      touch-action: manipulation;
+    }
+    .theme-notebook .inktex-img-caption {
+      font-family: var(--nb-font);
+      font-style: normal;
+      font-size: 0.94em;
+      color: var(--nb-text-color);
+      opacity: 0.86;
+    }
+    .inktex-img-caption[data-caption-empty="true"]:not(.inktex-caption-editing)::before {
+      content: attr(data-placeholder);
+      opacity: 0.52;
+      font-style: italic;
+      pointer-events: none;
+    }
+    .inktex-img-caption:hover {
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .inktex-img-caption.inktex-caption-editing {
+      background: rgba(56, 189, 248, 0.12);
+      box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.6);
+      font-style: normal;
+    }
+
     /* Selection outline & 4 corner resize handles */
     .inktex-img-wrap.inktex-img-selected {
       outline: 2px solid #38bdf8;
@@ -1583,6 +1651,61 @@
       .inktex-img-tb-btn {
         min-height: 34px;
         min-width: 34px;
+      }
+      .inktex-img-handle {
+        width: 15px;
+        height: 15px;
+      }
+      .inktex-img-handle::after {
+        inset: -16px;
+      }
+      .inktex-img-handle[data-corner="nw"] { top: -7.5px; left: -7.5px; }
+      .inktex-img-handle[data-corner="ne"] { top: -7.5px; right: -7.5px; }
+      .inktex-img-handle[data-corner="sw"] { bottom: -7.5px; left: -7.5px; }
+      .inktex-img-handle[data-corner="se"] { bottom: -7.5px; right: -7.5px; }
+      .inktex-crop-handle[data-crop-handle="nw"],
+      .inktex-crop-handle[data-crop-handle="ne"],
+      .inktex-crop-handle[data-crop-handle="sw"],
+      .inktex-crop-handle[data-crop-handle="se"] {
+        width: 36px;
+        height: 36px;
+      }
+      .inktex-crop-handle[data-crop-handle="nw"] { top: -18px; left: -18px; }
+      .inktex-crop-handle[data-crop-handle="ne"] { top: -18px; right: -18px; }
+      .inktex-crop-handle[data-crop-handle="sw"] { bottom: -18px; left: -18px; }
+      .inktex-crop-handle[data-crop-handle="se"] { bottom: -18px; right: -18px; }
+      .inktex-crop-handle[data-crop-handle="nw"]::before,
+      .inktex-crop-handle[data-crop-handle="ne"]::before,
+      .inktex-crop-handle[data-crop-handle="sw"]::before,
+      .inktex-crop-handle[data-crop-handle="se"]::before {
+        width: 14px;
+        height: 14px;
+        top: 11px;
+        left: 11px;
+      }
+      .inktex-crop-handle[data-crop-handle="n"],
+      .inktex-crop-handle[data-crop-handle="s"] {
+        width: 44px;
+        height: 30px;
+      }
+      .inktex-crop-handle[data-crop-handle="n"] { top: -15px; }
+      .inktex-crop-handle[data-crop-handle="s"] { bottom: -15px; }
+      .inktex-crop-handle[data-crop-handle="n"]::before,
+      .inktex-crop-handle[data-crop-handle="s"]::before {
+        top: 12px;
+        left: 12px;
+      }
+      .inktex-crop-handle[data-crop-handle="w"],
+      .inktex-crop-handle[data-crop-handle="e"] {
+        width: 30px;
+        height: 44px;
+      }
+      .inktex-crop-handle[data-crop-handle="w"] { left: -15px; }
+      .inktex-crop-handle[data-crop-handle="e"] { right: -15px; }
+      .inktex-crop-handle[data-crop-handle="w"]::before,
+      .inktex-crop-handle[data-crop-handle="e"]::before {
+        top: 12px;
+        left: 12px;
       }
     }
 
@@ -1755,8 +1878,9 @@
     .inktex-crop-footer {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 0.5rem;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
     /* Citation Pill Badges */
@@ -2219,10 +2343,18 @@
         outline: none !important;
         box-shadow: none !important;
       }
+      .inktex-img-caption.inktex-caption-editing {
+        background: transparent !important;
+        box-shadow: none !important;
+      }
       .page-guide-overlay,
       .inktex-copy-code-btn,
       .inktex-img-handle,
       .inktex-img-ui,
+      #snapGuidesLayer,
+      .inktex-snap-guides,
+      .inktex-snap-line,
+      .inktex-img-caption[data-caption-empty="true"],
       #imageFloatingToolbar,
       #imageCropModal {
         display: none !important;
@@ -2962,6 +3094,12 @@
 
         <!-- Free-Positioned GoodNotes-style Images Layer (relative to #readerCard) -->
         <div id="freeImageLayer" class="inktex-free-layer" aria-label="Images en placement libre"></div>
+
+        <!-- Magnetic Snap Alignment Guides Overlay (Libre mode drag only, excluded from print/exports) -->
+        <div id="snapGuidesLayer" class="inktex-snap-guides no-print" aria-hidden="true">
+          <div id="snapGuideV" class="inktex-snap-line inktex-snap-line-v hidden"></div>
+          <div id="snapGuideH" class="inktex-snap-line inktex-snap-line-h hidden"></div>
+        </div>
       </div>
     </section>
 
@@ -3363,6 +3501,10 @@
           <i data-lucide="square" class="w-3 h-3" aria-hidden="true"></i>
           <span class="hidden sm:inline">Sans bordure</span>
         </button>
+        <button type="button" id="btnImgCaption" aria-pressed="false" class="inktex-img-tb-btn word-btn !px-1.5 !min-h-[26px]" title="Afficher ou masquer la légende sous l'image">
+          <i data-lucide="type" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span>Légende</span>
+        </button>
         <span id="imgWidthBadge" class="text-[10.5px] font-mono tabular-nums text-[#949bad] px-1">Auto</span>
       </div>
 
@@ -3464,10 +3606,13 @@
         </div>
 
         <div class="inktex-crop-footer pt-2 border-t border-white/[0.06]">
-          <button type="button" id="btnCropCancel" class="v2-surface-btn py-1.5 px-3">Annuler</button>
-          <button type="button" id="btnCropApply" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-semibold bg-[#38bdf8] hover:bg-[#5ccbfa] text-[#080a0f] transition cursor-pointer">
-            <span>Appliquer</span>
-          </button>
+          <span id="cropFooterDims" class="text-[11px] font-mono tabular-nums text-[#8b91a0]">100% × 100%</span>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btnCropCancel" class="v2-surface-btn py-1.5 px-3">Annuler</button>
+            <button type="button" id="btnCropApply" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[10px] text-xs font-semibold bg-[#38bdf8] hover:bg-[#5ccbfa] text-[#080a0f] transition cursor-pointer">
+              <span>Appliquer</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -4331,6 +4476,9 @@ flowchart TD
     function restoreHistorySnapshot(state) {
       const prevScroll = rawInput.scrollTop;
       rawInput.value = state.raw;
+      if (typeof syncImageCaptionsFromMarkdown === 'function') {
+        syncImageCaptionsFromMarkdown(state.raw);
+      }
       if (typeof rawInput.setSelectionRange === 'function') {
         const maxLen = rawInput.value.length;
         const s = Math.min(state.selStart || 0, maxLen);
@@ -5383,7 +5531,9 @@ flowchart TD
         zIndex: 20,
         rotation: 0,
         paperBlend: false,
-        borderless: false
+        borderless: false,
+        showCaption: false,
+        caption: ''
       };
     }
 
@@ -5407,6 +5557,9 @@ flowchart TD
       const rotation = (typeof s.rotation === 'number' && !Number.isNaN(s.rotation))
         ? Math.max(-180, Math.min(180, Math.round(s.rotation)))
         : 0;
+      const caption = typeof s.caption === 'string'
+        ? s.caption.replace(/\r?\n/g, ' ').replace(/[\[\]]/g, '').trim().slice(0, 240)
+        : '';
       return {
         widthPct,
         layout,
@@ -5415,7 +5568,9 @@ flowchart TD
         zIndex,
         rotation,
         paperBlend: !!s.paperBlend,
-        borderless: !!s.borderless
+        borderless: !!s.borderless,
+        showCaption: !!s.showCaption,
+        caption
       };
     }
 
@@ -5438,7 +5593,7 @@ flowchart TD
     function serializeImageStyles() {
       const out = {};
       for (const [k, v] of imageStyleStore.entries()) {
-        if (k.startsWith('ext:')) {
+        if (k.startsWith('local:') || k.startsWith('ext:')) {
           out[k] = v;
         }
       }
@@ -5448,10 +5603,230 @@ flowchart TD
     function restoreImageStyles(obj) {
       if (!obj || typeof obj !== 'object') return;
       for (const [k, v] of Object.entries(obj)) {
-        if (typeof k === 'string' && k.startsWith('ext:') && v && typeof v === 'object') {
+        if (typeof k === 'string' && (k.startsWith('local:') || k.startsWith('ext:')) && v && typeof v === 'object') {
           imageStyleStore.set(k, normalizeImageStyle(v));
         }
       }
+    }
+
+    function syncImageCaptionsFromMarkdown(rawText) {
+      const text = String(rawText || '');
+      const occMap = new Map();
+      const re = /!\[([^\]]*)\]\(((?:https?:\/\/|inktex-img:\/\/)(?:[^\s()]+|\([^\s()]*\))+)\)/g;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        const altClean = String(m[1] || '').replace(/\r?\n/g, ' ').replace(/[\[\]]/g, '').trim().slice(0, 240);
+        const url = m[2];
+        const baseKey = url.startsWith('inktex-img://') ? `local:${url.slice(13)}` : `ext:${url}`;
+        const occ = occMap.get(baseKey) || 0;
+        occMap.set(baseKey, occ + 1);
+        const imgKey = occ === 0 ? baseKey : `${baseKey}#${occ}`;
+        if (imageStyleStore.has(imgKey)) {
+          const st = imageStyleStore.get(imgKey);
+          if (st.caption !== altClean) {
+            imageStyleStore.set(imgKey, normalizeImageStyle({ ...st, caption: altClean }));
+            imageStyleVersion++;
+          }
+        }
+      }
+    }
+
+    // Zero-Dependency IndexedDB Image Store (Safari Private Mode & Quota Safe)
+    const INKTEX_IMG_DB_NAME = 'inktex_studio_images_v1';
+    const INKTEX_IMG_DB_STORE = 'images';
+    const INKTEX_IMG_DB_VERSION = 1;
+    let inktexImageDbPromise = null;
+    let inktexImageDbUnavailable = false;
+
+    function openInkTexImageDb() {
+      if (inktexImageDbUnavailable || typeof indexedDB === 'undefined') {
+        return Promise.resolve(null);
+      }
+      if (inktexImageDbPromise) return inktexImageDbPromise;
+      inktexImageDbPromise = new Promise((resolve) => {
+        try {
+          const req = indexedDB.open(INKTEX_IMG_DB_NAME, INKTEX_IMG_DB_VERSION);
+          req.onupgradeneeded = () => {
+            try {
+              const db = req.result;
+              if (db && !db.objectStoreNames.contains(INKTEX_IMG_DB_STORE)) {
+                db.createObjectStore(INKTEX_IMG_DB_STORE, { keyPath: 'id' });
+              }
+            } catch (e) {}
+          };
+          req.onsuccess = () => {
+            const db = req.result;
+            if (db) {
+              db.onversionchange = () => {
+                try { db.close(); } catch (e) {}
+                inktexImageDbPromise = null;
+              };
+            }
+            resolve(db || null);
+          };
+          req.onerror = () => {
+            inktexImageDbUnavailable = true;
+            inktexImageDbPromise = null;
+            resolve(null);
+          };
+          req.onblocked = () => {
+            resolve(null);
+          };
+        } catch (err) {
+          inktexImageDbUnavailable = true;
+          inktexImageDbPromise = null;
+          resolve(null);
+        }
+      });
+      return inktexImageDbPromise;
+    }
+
+    async function saveLocalImageToDb(id, entry) {
+      if (!id || !entry) return false;
+      try {
+        const db = await openInkTexImageDb();
+        if (!db) return false;
+        const crop = (entry.crop && typeof entry.crop === 'object') ? entry.crop : { x: 0, y: 0, w: 1, h: 1, rot90: 0, flipH: false };
+        const record = {
+          id: String(id),
+          alt: String(entry.alt || ''),
+          originalDataUrl: entry.originalDataUrl || entry.dataUrl,
+          dataUrl: entry.dataUrl,
+          cropRect: {
+            x: Number.isFinite(crop.x) ? crop.x : 0,
+            y: Number.isFinite(crop.y) ? crop.y : 0,
+            w: Number.isFinite(crop.w) ? crop.w : 1,
+            h: Number.isFinite(crop.h) ? crop.h : 1
+          },
+          cropRotation: crop.rot90 || 0,
+          flipH: !!crop.flipH,
+          naturalWidth: entry.naturalWidth || 800,
+          naturalHeight: entry.naturalHeight || 600,
+          updatedAt: Date.now()
+        };
+        return await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(INKTEX_IMG_DB_STORE, 'readwrite');
+            tx.objectStore(INKTEX_IMG_DB_STORE).put(record);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+            tx.onabort = () => resolve(false);
+          } catch (txErr) {
+            resolve(false);
+          }
+        });
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function loadAllLocalImagesFromDb() {
+      try {
+        const db = await openInkTexImageDb();
+        if (!db) return 0;
+        const records = await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(INKTEX_IMG_DB_STORE, 'readonly');
+            const req = tx.objectStore(INKTEX_IMG_DB_STORE).getAll();
+            req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+            req.onerror = () => resolve([]);
+            tx.onabort = () => resolve([]);
+          } catch (txErr) {
+            resolve([]);
+          }
+        });
+        let loadedCount = 0;
+        let maxNumId = localImageSeq;
+        for (const rec of records) {
+          if (!rec || rec.id == null) continue;
+          const id = String(rec.id);
+          const numId = parseInt(id, 10);
+          if (Number.isFinite(numId) && numId > maxNumId) maxNumId = numId;
+          const validData = SAFE_DATA_IMAGE_RE.test(rec.dataUrl || '') ? rec.dataUrl
+            : (SAFE_DATA_IMAGE_RE.test(rec.originalDataUrl || '') ? rec.originalDataUrl : '');
+          if (!validData) continue;
+          const validOrig = SAFE_DATA_IMAGE_RE.test(rec.originalDataUrl || '') ? rec.originalDataUrl : validData;
+          if (!localImageStore.has(id)) {
+            const cr = (rec.cropRect && typeof rec.cropRect === 'object') ? rec.cropRect : {};
+            localImageStore.set(id, {
+              originalDataUrl: validOrig,
+              dataUrl: validData,
+              alt: typeof rec.alt === 'string' ? rec.alt : '',
+              crop: {
+                x: Number.isFinite(cr.x) ? cr.x : 0,
+                y: Number.isFinite(cr.y) ? cr.y : 0,
+                w: Number.isFinite(cr.w) ? cr.w : 1,
+                h: Number.isFinite(cr.h) ? cr.h : 1,
+                rot90: Number.isFinite(rec.cropRotation) ? rec.cropRotation : 0,
+                flipH: !!rec.flipH
+              },
+              naturalWidth: Number.isFinite(rec.naturalWidth) ? rec.naturalWidth : 800,
+              naturalHeight: Number.isFinite(rec.naturalHeight) ? rec.naturalHeight : 600
+            });
+            loadedCount++;
+          }
+        }
+        if (maxNumId > localImageSeq) localImageSeq = maxNumId;
+        return loadedCount;
+      } catch (err) {
+        return 0;
+      }
+    }
+
+    function collectReferencedLocalImageIds(extraText = '') {
+      const ids = new Set();
+      const scan = (txt) => {
+        if (!txt || !txt.includes('inktex-img://')) return;
+        const re = /inktex-img:\/\/(\d+)/g;
+        let m;
+        while ((m = re.exec(txt)) !== null) {
+          ids.add(m[1]);
+          const num = parseInt(m[1], 10);
+          if (Number.isFinite(num) && num > localImageSeq) localImageSeq = num;
+        }
+      };
+      scan(rawInput?.value || '');
+      if (extraText) scan(extraText);
+      if (Array.isArray(historyStack)) {
+        for (const snap of historyStack) {
+          if (snap && typeof snap.raw === 'string') scan(snap.raw);
+        }
+      }
+      return ids;
+    }
+
+    async function pruneOrphanedLocalImagesInDb() {
+      try {
+        const keepIds = collectReferencedLocalImageIds();
+        const db = await openInkTexImageDb();
+        if (!db) return;
+        const keys = await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(INKTEX_IMG_DB_STORE, 'readonly');
+            const req = tx.objectStore(INKTEX_IMG_DB_STORE).getAllKeys();
+            req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+            req.onerror = () => resolve([]);
+            tx.onabort = () => resolve([]);
+          } catch (e) {
+            resolve([]);
+          }
+        });
+        const orphanKeys = keys.map(k => String(k)).filter(k => !keepIds.has(k));
+        if (orphanKeys.length > 0) {
+          await new Promise((resolve) => {
+            try {
+              const tx = db.transaction(INKTEX_IMG_DB_STORE, 'readwrite');
+              const store = tx.objectStore(INKTEX_IMG_DB_STORE);
+              orphanKeys.forEach(k => store.delete(k));
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+              tx.onabort = () => resolve(false);
+            } catch (e) {
+              resolve(false);
+            }
+          });
+        }
+      } catch (err) {}
     }
 
     function isSupportedLocalImageFile(file) {
@@ -5546,14 +5921,16 @@ flowchart TD
         natW = probe.naturalWidth || probe.width || 800;
         natH = probe.naturalHeight || probe.height || 600;
       } catch (e) {}
-      localImageStore.set(id, {
+      const storedEntry = {
         originalDataUrl: finalDataUrl,
         dataUrl: finalDataUrl,
         alt,
         crop: { x: 0, y: 0, w: 1, h: 1, rot90: 0, flipH: false },
         naturalWidth: natW,
         naturalHeight: natH
-      });
+      };
+      localImageStore.set(id, storedEntry);
+      saveLocalImageToDb(id, storedEntry);
       return { id, alt, markdown: `![${alt}](inktex-img://${id})` };
     }
 
@@ -5893,13 +6270,19 @@ flowchart TD
         if (st.rotation !== 0) styleParts.push(`transform:rotate(${st.rotation}deg)`);
         const styleAttr = styleParts.length > 0 ? ` style="${styleParts.join(';')}"` : '';
         const autoAttr = st.widthPct == null ? ' data-img-autosize="true"' : '';
+        const hasMdAlt = String(alt || '').trim().length > 0;
+        const captionHtml = hasMdAlt ? alt : (st.caption ? escapeHtml(st.caption) : '');
+        const isCapEmpty = captionHtml.trim().length === 0;
+        const capHtmlStr = st.showCaption
+          ? `<figcaption class="inktex-img-caption" data-placeholder="Légende..."${isCapEmpty ? ' data-caption-empty="true"' : ''}>${captionHtml}</figcaption>`
+          : '';
         const imgAttrs = kind === 'local'
           ? `data-local-img-id="${imgId}" alt="${alt}" class="inktex-img" loading="lazy"`
           : `src="${urlTok}" alt="${alt}" class="inktex-img" loading="lazy" referrerpolicy="no-referrer"`;
         const extraAttrs = kind === 'local'
           ? `data-local-img-id="${imgId}"`
           : `data-ext-src="${urlTok}"`;
-        return `<span class="inktex-img-wrap" data-img-key="${escapeHtml(imgKey)}" data-img-kind="${kind}" ${extraAttrs} data-img-alt="${alt}" data-img-layout="${st.layout}" data-img-blend="${st.paperBlend ? 'paper' : 'normal'}" data-img-borderless="${st.borderless ? 'true' : 'false'}"${autoAttr}${styleAttr}><img ${imgAttrs} /></span>`;
+        return `<span class="inktex-img-wrap" data-img-key="${escapeHtml(imgKey)}" data-img-kind="${kind}" ${extraAttrs} data-img-alt="${alt}" data-img-layout="${st.layout}" data-img-blend="${st.paperBlend ? 'paper' : 'normal'}" data-img-borderless="${st.borderless ? 'true' : 'false'}" data-img-caption="${st.showCaption ? 'true' : 'false'}"${autoAttr}${styleAttr}><img ${imgAttrs} />${capHtmlStr}</span>`;
       }
 
       function formatInlineMarkdown(lineText) {
@@ -6260,14 +6643,14 @@ flowchart TD
 
           // Standalone Image Block (supports float Left/Right, Centered figure, or Free-layer anchor)
           const inlineRendered = formatInlineMarkdown(trimmed);
-          const soloImgMatch = inlineRendered.match(/^<span class="inktex-img-wrap"([^>]*)>(<img\b[^>]*>)<\/span>$/);
+          const soloImgMatch = inlineRendered.match(/^<span class="inktex-img-wrap"([^>]*)>(<img\b[^>]*>(?:<figcaption\b[^>]*>[\s\S]*?<\/figcaption>)?)<\/span>$/);
           if (soloImgMatch) {
             const wrapAttrs = soloImgMatch[1] || '';
-            const innerImgTag = soloImgMatch[2] || '';
+            const innerImgContent = soloImgMatch[2] || '';
             if (/data-img-layout="free"/.test(wrapAttrs)) {
               blockHtml.push(`<span class="inktex-img-free-anchor"${wrapAttrs}></span>`);
             } else {
-              blockHtml.push(`<figure class="inktex-img-wrap"${wrapAttrs}>${innerImgTag}</figure>`);
+              blockHtml.push(`<figure class="inktex-img-wrap"${wrapAttrs}>${innerImgContent}</figure>`);
             }
             continue;
           }
@@ -6286,7 +6669,7 @@ flowchart TD
       if (window.DOMPurify) {
         finalHtml = window.DOMPurify.sanitize(finalHtml, {
           USE_PROFILES: { html: true },
-          ADD_ATTR: ['style', 'class', 'tabindex', 'role', 'aria-label', 'data-pt-size', 'data-task-idx', 'data-mermaid-idx', 'data-lang', 'data-local-img-id', 'data-img-key', 'data-img-kind', 'data-img-layout', 'data-img-blend', 'data-img-borderless', 'data-img-autosize', 'data-ext-src', 'data-img-alt', 'target', 'rel', 'type', 'checked', 'start', 'src', 'alt', 'loading', 'referrerpolicy']
+          ADD_ATTR: ['style', 'class', 'tabindex', 'role', 'aria-label', 'data-pt-size', 'data-task-idx', 'data-mermaid-idx', 'data-lang', 'data-local-img-id', 'data-img-key', 'data-img-kind', 'data-img-layout', 'data-img-blend', 'data-img-borderless', 'data-img-caption', 'data-placeholder', 'data-caption-empty', 'data-img-autosize', 'data-ext-src', 'data-img-alt', 'target', 'rel', 'type', 'checked', 'start', 'src', 'alt', 'loading', 'referrerpolicy']
         });
       } else {
         if (updateGlobals) renderedWithoutPurify = true;
@@ -6789,6 +7172,43 @@ flowchart TD
     }
 
     const renderedBlockSourceMap = new WeakMap();
+    function syncMountedImageWrap(reusable, newNode, activeCaptionEl) {
+      const keepSelected = reusable.classList.contains('inktex-img-selected');
+      const keepDragging = reusable.classList.contains('inktex-img-dragging');
+      const newAttrs = new Set(Array.from(newNode.attributes).map(a => a.name));
+      for (const a of Array.from(reusable.attributes)) {
+        if (!newAttrs.has(a.name)) reusable.removeAttribute(a.name);
+      }
+      for (const a of Array.from(newNode.attributes)) {
+        if (a.name === 'class') {
+          reusable.className = a.value;
+          if (keepSelected) reusable.classList.add('inktex-img-selected');
+          if (keepDragging) reusable.classList.add('inktex-img-dragging');
+        } else {
+          reusable.setAttribute(a.name, a.value);
+        }
+      }
+      const oldImg = reusable.querySelector('img.inktex-img');
+      const newImg = newNode.querySelector('img.inktex-img');
+      if (oldImg && newImg) {
+        oldImg.alt = newImg.alt || '';
+      }
+      const oldCap = reusable.querySelector('.inktex-img-caption');
+      const newCap = newNode.querySelector('.inktex-img-caption');
+      if (newCap && !oldCap) {
+        reusable.appendChild(newCap.cloneNode(true));
+      } else if (!newCap && oldCap) {
+        if (oldCap !== activeCaptionEl) oldCap.remove();
+      } else if (oldCap && newCap && oldCap !== activeCaptionEl) {
+        oldCap.textContent = newCap.textContent || '';
+        if (newCap.hasAttribute('data-caption-empty')) {
+          oldCap.setAttribute('data-caption-empty', 'true');
+        } else {
+          oldCap.removeAttribute('data-caption-empty');
+        }
+      }
+    }
+
     function patchReaderOutput(nextHtml, forceFullReplace = false) {
       try {
         const tpl = document.createElement('template');
@@ -6807,27 +7227,71 @@ flowchart TD
           return;
         }
 
-        const existing = Array.from(readerOutput.childNodes);
-        const maxLen = Math.max(existing.length, incoming.length);
-        for (let i = 0; i < maxLen; i++) {
-          const oldNode = existing[i];
+        const mountedImgWrapsByKey = new Map();
+        const reusableSet = new Set();
+        Array.from(readerOutput.childNodes).forEach(node => {
+          if (node.nodeType === 1 && node.classList.contains('inktex-img-wrap')) {
+            const key = node.getAttribute('data-img-key');
+            if (key && !mountedImgWrapsByKey.has(key)) {
+              mountedImgWrapsByKey.set(key, node);
+            }
+          }
+        });
+        const plannedReuses = new Array(incoming.length).fill(null);
+        for (let i = 0; i < incoming.length; i++) {
           const newNode = incoming[i];
-          if (!newNode) {
-            if (oldNode && oldNode.parentNode === readerOutput) readerOutput.removeChild(oldNode);
+          if (newNode.nodeType === 1 && newNode.classList.contains('inktex-img-wrap')) {
+            const key = newNode.getAttribute('data-img-key');
+            const candidate = key ? mountedImgWrapsByKey.get(key) : null;
+            if (candidate) {
+              const oldSrc = candidate.querySelector('img.inktex-img')?.getAttribute('src') || '';
+              const newSrc = newNode.querySelector('img.inktex-img')?.getAttribute('src') || '';
+              if (oldSrc && oldSrc === newSrc) {
+                plannedReuses[i] = candidate;
+                reusableSet.add(candidate);
+                mountedImgWrapsByKey.delete(key);
+              }
+            }
+          }
+        }
+
+        const activeCaptionEl = readerOutput.querySelector('.inktex-img-caption.inktex-caption-editing');
+
+        for (let i = 0; i < incoming.length; i++) {
+          const newNode = incoming[i];
+          const nextSig = newNode.nodeType === 1 ? newNode.outerHTML : (newNode.textContent || '');
+          const curNode = readerOutput.childNodes[i];
+          const reusable = plannedReuses[i];
+
+          if (reusable) {
+            syncMountedImageWrap(reusable, newNode, activeCaptionEl);
+            renderedBlockSourceMap.set(reusable, nextSig);
+            if (!curNode) {
+              readerOutput.appendChild(reusable);
+            } else if (curNode !== reusable) {
+              readerOutput.insertBefore(reusable, curNode);
+            }
             continue;
           }
-          const nextSig = newNode.nodeType === 1 ? newNode.outerHTML : (newNode.textContent || '');
-          if (!oldNode) {
+
+          if (!curNode) {
             renderedBlockSourceMap.set(newNode, nextSig);
             readerOutput.appendChild(newNode);
             continue;
           }
-          const prevSig = renderedBlockSourceMap.get(oldNode);
-          if (prevSig === nextSig && oldNode.nodeType === newNode.nodeType) {
+          const prevSig = renderedBlockSourceMap.get(curNode);
+          if (prevSig === nextSig && curNode.nodeType === newNode.nodeType) {
             continue; // Keep untouched block mounted (preserves Active Recall state, scroll stability, SVGs & focus)
           }
           renderedBlockSourceMap.set(newNode, nextSig);
-          readerOutput.replaceChild(newNode, oldNode);
+          if (reusableSet.has(curNode)) {
+            readerOutput.insertBefore(newNode, curNode);
+          } else {
+            readerOutput.replaceChild(newNode, curNode);
+          }
+        }
+        while (readerOutput.childNodes.length > incoming.length) {
+          readerOutput.removeChild(readerOutput.lastChild);
         }
       } catch (patchErr) {
         console.error('InkTeX patchReaderOutput error:', patchErr);
@@ -8520,7 +8984,11 @@ flowchart TD
     let penPopupTimer = null;
     function positionFloatingPenPopup(e) {
       if (currentTheme !== 'theme-notebook') { floatingPenPopup.classList.add('hidden'); return; }
-      if (floatingPenPopup.contains(e.target) || notebookCustomBar.contains(e.target) || e.target?.closest?.('.inktex-img-wrap, #imageFloatingToolbar, #imageCropModal')) return;
+      if (activeImageDrag || Date.now() < ignoreImageOutsideClickUntil) {
+        floatingPenPopup.classList.add('hidden');
+        return;
+      }
+      if (floatingPenPopup.contains(e.target) || notebookCustomBar.contains(e.target) || e.target?.closest?.('.inktex-img-wrap, .inktex-img-caption, #imageFloatingToolbar, #imageCropModal')) return;
       const delay = e.type === 'touchend' ? 80 : 10;
       clearTimeout(penPopupTimer);
       penPopupTimer = setTimeout(() => {
@@ -8674,10 +9142,12 @@ flowchart TD
       clearArmed = false;
       clearTimeout(clearConfirmTimer);
       btnClearEditor.classList.remove('ring-2', 'ring-rose-500', 'text-rose-200');
+      if (typeof deselectImage === 'function') deselectImage();
       replaceEditorRange(0, rawInput.value.length, '', 0, 0, false);
       resetSavedSelectionState();
       updateReader(false);
       pushHistoryState();
+      if (typeof pruneOrphanedLocalImagesInDb === 'function') pruneOrphanedLocalImagesInDb();
       rawInput.focus();
       showToast('Éditeur vidé (Ctrl+Z pour annuler)');
     });
@@ -9079,6 +9549,9 @@ flowchart TD
     // IMAGE STUDIO: SELECTION, RESIZE, FREE-DRAG & CROPPER
     // =====================================================
     const freeImageLayer = document.getElementById('freeImageLayer');
+    const snapGuidesLayer = document.getElementById('snapGuidesLayer');
+    const snapGuideV = document.getElementById('snapGuideV');
+    const snapGuideH = document.getElementById('snapGuideH');
     const imageFloatingToolbar = document.getElementById('imageFloatingToolbar');
     const imgFreeControlsRow = document.getElementById('imgFreeControlsRow');
     const imgWidthBadge = document.getElementById('imgWidthBadge');
@@ -9087,6 +9560,7 @@ flowchart TD
     const btnImgCrop = document.getElementById('btnImgCrop');
     const btnImgPaperBlend = document.getElementById('btnImgPaperBlend');
     const btnImgBorderless = document.getElementById('btnImgBorderless');
+    const btnImgCaption = document.getElementById('btnImgCaption');
     const btnImgDelete = document.getElementById('btnImgDelete');
     const btnImgRotMinus = document.getElementById('btnImgRotMinus');
     const btnImgRotZero = document.getElementById('btnImgRotZero');
@@ -9095,7 +9569,68 @@ flowchart TD
     const btnImgSendBackward = document.getElementById('btnImgSendBackward');
     const btnImgReturnFlow = document.getElementById('btnImgReturnFlow');
 
+    const SNAP_THRESHOLD_PX = 7;
     let ignoreImageOutsideClickUntil = 0;
+
+    function showSnapGuides(vPx, hPx) {
+      if (snapGuideV) {
+        if (typeof vPx === 'number' && Number.isFinite(vPx)) {
+          snapGuideV.style.left = `${Math.round(vPx)}px`;
+          snapGuideV.classList.remove('hidden');
+        } else {
+          snapGuideV.classList.add('hidden');
+        }
+      }
+      if (snapGuideH) {
+        if (typeof hPx === 'number' && Number.isFinite(hPx)) {
+          snapGuideH.style.top = `${Math.round(hPx)}px`;
+          snapGuideH.classList.remove('hidden');
+        } else {
+          snapGuideH.classList.add('hidden');
+        }
+      }
+    }
+
+    function hideSnapGuides() {
+      if (snapGuideV) snapGuideV.classList.add('hidden');
+      if (snapGuideH) snapGuideH.classList.add('hidden');
+    }
+
+    function collectSnapTargets(draggedWrap) {
+      const xTargets = [];
+      const yTargets = [];
+      if (!readerCard) return { xTargets, yTargets };
+      const cardRect = readerCard.getBoundingClientRect();
+      const cardW = readerCard.clientWidth || cardRect.width || 0;
+      if (cardW > 0) {
+        xTargets.push({ pos: cardW / 2, kind: 'center' });
+      }
+      if (readerOutput) {
+        const outRect = readerOutput.getBoundingClientRect();
+        const contentLeft = Math.max(0, Math.round(outRect.left - cardRect.left));
+        const contentRight = Math.min(cardW, Math.round(outRect.right - cardRect.left));
+        if (contentRight > contentLeft + 40) {
+          xTargets.push({ pos: contentLeft, kind: 'left' });
+          xTargets.push({ pos: contentRight, kind: 'right' });
+        }
+      }
+      if (freeImageLayer) {
+        freeImageLayer.querySelectorAll('.inktex-img-wrap.inktex-img-free').forEach(peer => {
+          if (peer === draggedWrap) return;
+          const pr = peer.getBoundingClientRect();
+          if (pr.width <= 0 || pr.height <= 0) return;
+          const pLeft = pr.left - cardRect.left;
+          const pTop = pr.top - cardRect.top;
+          xTargets.push({ pos: pLeft, kind: 'left' });
+          xTargets.push({ pos: pLeft + pr.width / 2, kind: 'center' });
+          xTargets.push({ pos: pLeft + pr.width, kind: 'right' });
+          yTargets.push({ pos: pTop, kind: 'top' });
+          yTargets.push({ pos: pTop + pr.height / 2, kind: 'center' });
+          yTargets.push({ pos: pTop + pr.height, kind: 'bottom' });
+        });
+      }
+      return { xTargets, yTargets };
+    }
 
     function findImageWrapByKey(imgKey) {
       if (!imgKey || !readerCard) return null;
@@ -9106,11 +9641,40 @@ flowchart TD
       return null;
     }
 
+    function syncWrapCaptionDOM(wrap, st, fallbackAlt = '') {
+      if (!wrap || !st) return;
+      const existingCap = wrap.querySelector('.inktex-img-caption');
+      if (!st.showCaption) {
+        if (existingCap && !existingCap.classList.contains('inktex-caption-editing')) {
+          existingCap.remove();
+        }
+        return;
+      }
+      let capEl = existingCap;
+      if (!capEl) {
+        capEl = document.createElement('figcaption');
+        capEl.className = 'inktex-img-caption';
+        capEl.setAttribute('data-placeholder', 'Légende...');
+        const firstHandle = wrap.querySelector('.inktex-img-handle');
+        if (firstHandle) wrap.insertBefore(capEl, firstHandle);
+        else wrap.appendChild(capEl);
+      }
+      if (!capEl.classList.contains('inktex-caption-editing')) {
+        const capText = (typeof st.caption === 'string' && st.caption.length > 0)
+          ? st.caption
+          : String(fallbackAlt || '').trim();
+        capEl.textContent = capText;
+        if (capText) capEl.removeAttribute('data-caption-empty');
+        else capEl.setAttribute('data-caption-empty', 'true');
+      }
+    }
+
     function applyWrapVisualStyle(wrap, st) {
       if (!wrap || !st) return;
       wrap.setAttribute('data-img-layout', st.layout);
       wrap.setAttribute('data-img-blend', st.paperBlend ? 'paper' : 'normal');
       wrap.setAttribute('data-img-borderless', st.borderless ? 'true' : 'false');
+      wrap.setAttribute('data-img-caption', st.showCaption ? 'true' : 'false');
       if (st.widthPct != null) {
         wrap.removeAttribute('data-img-autosize');
         wrap.style.width = `${st.widthPct}%`;
@@ -9130,6 +9694,7 @@ flowchart TD
         wrap.style.top = '';
         wrap.style.zIndex = '';
       }
+      syncWrapCaptionDOM(wrap, st, wrap.getAttribute('data-img-alt') || '');
     }
 
     function clampFreeImagesToCard() {
@@ -9267,6 +9832,9 @@ flowchart TD
       if (btnImgBorderless) {
         btnImgBorderless.setAttribute('aria-pressed', String(!!st.borderless));
       }
+      if (btnImgCaption) {
+        btnImgCaption.setAttribute('aria-pressed', String(!!st.showCaption));
+      }
       if (imgWidthBadge) {
         if (st.widthPct != null) {
           imgWidthBadge.textContent = `${Math.round(st.widthPct)}%`;
@@ -9314,15 +9882,38 @@ flowchart TD
 
       const headerRect = document.querySelector('body > header')?.getBoundingClientRect();
       const topSafe = Math.max(vpOffY + 60, headerRect ? Math.ceil(headerRect.bottom) + 8 : 60);
-      const bottomSafe = document.body.classList.contains('notebook-ribbon-open') ? 96 : (vpW < 1024 ? 76 : 16);
+      let bottomObstacleTop = vpOffY + vpH;
+      if (document.body.classList.contains('notebook-ribbon-open') && notebookCustomBar && !notebookCustomBar.classList.contains('hidden') && !notebookCustomBar.classList.contains('ribbon-collapsed')) {
+        const dockRect = notebookCustomBar.getBoundingClientRect();
+        if (dockRect.height > 0 && dockRect.top < vpOffY + vpH) {
+          bottomObstacleTop = Math.min(bottomObstacleTop, dockRect.top);
+        }
+      }
+      if (vpW < 1024) {
+        const mobNav = document.getElementById('mobileViewSwitcher');
+        if (mobNav) {
+          const mobRect = mobNav.getBoundingClientRect();
+          if (mobRect.height > 0 && mobRect.top < vpOffY + vpH) {
+            bottomObstacleTop = Math.min(bottomObstacleTop, mobRect.top);
+          }
+        }
+      }
+      const bottomSafe = Math.max(16, vpOffY + vpH - bottomObstacleTop + 10);
       const maxTop = Math.max(topSafe, vpOffY + vpH - tbH - bottomSafe);
 
-      let top = rect.top - tbH - 12;
-      if (top < topSafe) {
-        top = rect.bottom + 12;
-      }
-      if (top > maxTop) {
-        top = Math.max(topSafe, maxTop);
+      const aboveTop = rect.top - tbH - 12;
+      const belowTop = rect.bottom + 12;
+      let top = aboveTop;
+      if (aboveTop < topSafe) {
+        if (belowTop <= maxTop) {
+          top = belowTop;
+        } else {
+          const spaceAbove = rect.top - topSafe;
+          const spaceBelow = (vpOffY + vpH - bottomSafe) - rect.bottom;
+          top = spaceBelow > spaceAbove ? maxTop : topSafe;
+        }
+      } else if (aboveTop > maxTop) {
+        top = maxTop;
       }
       imageFloatingToolbar.style.left = `${Math.round(left)}px`;
       imageFloatingToolbar.style.top = `${Math.round(top)}px`;
@@ -9345,6 +9936,7 @@ flowchart TD
 
     function deselectImage() {
       selectedImageKey = null;
+      hideSnapGuides();
       stripSelectionDecorations(readerCard);
       if (imageFloatingToolbar) {
         imageFloatingToolbar.classList.add('hidden');
@@ -9381,7 +9973,23 @@ flowchart TD
       const key = wrap.getAttribute('data-img-key');
       if (!key) return;
       e.stopPropagation();
+      const capEl = e.target.closest?.('.inktex-img-caption');
       selectImage(key);
+      if (capEl && typeof startCaptionEditing === 'function') {
+        startCaptionEditing(capEl, key);
+      }
+    });
+
+    readerCard?.addEventListener('dblclick', (e) => {
+      if (e.target.closest?.('.inktex-img-caption, .inktex-img-handle')) return;
+      const wrap = e.target.closest?.('.inktex-img-wrap[data-img-key]');
+      if (!wrap || wrap.style.display === 'none') return;
+      const key = wrap.getAttribute('data-img-key');
+      if (!key) return;
+      e.preventDefault();
+      e.stopPropagation();
+      selectImage(key);
+      openImageCropModal(key);
     });
 
     // 2. Pointer Events: Corner Resize & Free-Drag Movement (Mouse, Touch & Apple Pencil)
@@ -9389,6 +9997,7 @@ flowchart TD
 
     readerCard?.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
+      if (e.target.closest?.('.inktex-img-caption')) return;
       const handle = e.target.closest?.('.inktex-img-handle[data-corner]');
       if (handle) {
         const wrap = handle.closest('.inktex-img-wrap[data-img-key]');
@@ -9401,6 +10010,8 @@ flowchart TD
         const startWPct = st.widthPct != null ? st.widthPct : Math.max(15, Math.min(100, (startW / containerW) * 100));
         e.preventDefault();
         e.stopPropagation();
+        const sel = window.getSelection();
+        if (sel && !sel.isCollapsed) sel.removeAllRanges();
         try { handle.setPointerCapture(e.pointerId); } catch (err) {}
         activeImageDrag = {
           mode: 'resize',
@@ -9431,6 +10042,8 @@ flowchart TD
         if (!imgKey) return;
         e.preventDefault();
         e.stopPropagation();
+        const sel = window.getSelection();
+        if (sel && !sel.isCollapsed) sel.removeAllRanges();
         if (selectedImageKey !== imgKey) selectImage(imgKey);
         const st = getImageStyle(imgKey);
         try { freeWrap.setPointerCapture(e.pointerId); } catch (err) {}
@@ -9449,6 +10062,9 @@ flowchart TD
           startXPct: st.xPct,
           startYPx: st.yPx,
           cardW,
+          elW,
+          elH,
+          snapTargets: collectSnapTargets(freeWrap),
           maxXPct: Math.max(0, 100 - Math.max(15, Math.min(100, st.widthPct != null ? st.widthPct : (elW / cardW) * 100))),
           maxYPx: Math.max(0, cardH - elH - 8),
           latestXPct: st.xPct,
@@ -9489,8 +10105,63 @@ flowchart TD
         }
         if (imgWidthBadge) imgWidthBadge.textContent = `${Math.round(nextPct)}%`;
       } else if (d.mode === 'move') {
-        const nextX = Math.max(0, Math.min(d.maxXPct, Math.round((d.startXPct + (rawDx / d.cardW) * 100) * 10) / 10));
-        const nextY = Math.max(0, Math.min(d.maxYPx, Math.round(d.startYPx + rawDy)));
+        const maxLeftPx = Math.max(0, d.cardW - d.elW);
+        let candLeftPx = Math.max(0, Math.min(maxLeftPx, (d.startXPct / 100) * d.cardW + rawDx));
+        let candTopPx = Math.max(0, Math.min(d.maxYPx, d.startYPx + rawDy));
+        let snapVx = null;
+        let snapHy = null;
+
+        if (!e.altKey && d.snapTargets) {
+          const xRefs = [
+            { offset: 0, pos: candLeftPx },
+            { offset: d.elW / 2, pos: candLeftPx + d.elW / 2 },
+            { offset: d.elW, pos: candLeftPx + d.elW }
+          ];
+          let bestDx = SNAP_THRESHOLD_PX + 0.001;
+          let bestLeftPx = candLeftPx;
+          for (const ref of xRefs) {
+            for (const t of d.snapTargets.xTargets) {
+              const dist = Math.abs(ref.pos - t.pos);
+              if (dist < bestDx) {
+                const snappedLeft = t.pos - ref.offset;
+                if (snappedLeft >= -1 && snappedLeft <= maxLeftPx + 1) {
+                  bestDx = dist;
+                  bestLeftPx = Math.max(0, Math.min(maxLeftPx, snappedLeft));
+                  snapVx = t.pos;
+                }
+              }
+            }
+          }
+          candLeftPx = bestLeftPx;
+
+          const yRefs = [
+            { offset: 0, pos: candTopPx },
+            { offset: d.elH / 2, pos: candTopPx + d.elH / 2 },
+            { offset: d.elH, pos: candTopPx + d.elH }
+          ];
+          let bestDy = SNAP_THRESHOLD_PX + 0.001;
+          let bestTopPx = candTopPx;
+          for (const ref of yRefs) {
+            for (const t of d.snapTargets.yTargets) {
+              const dist = Math.abs(ref.pos - t.pos);
+              if (dist < bestDy) {
+                const snappedTop = t.pos - ref.offset;
+                if (snappedTop >= -1 && snappedTop <= d.maxYPx + 1) {
+                  bestDy = dist;
+                  bestTopPx = Math.max(0, Math.min(d.maxYPx, snappedTop));
+                  snapHy = t.pos;
+                }
+              }
+            }
+          }
+          candTopPx = bestTopPx;
+        }
+
+        if (d.moved) {
+          showSnapGuides(snapVx, snapHy);
+        }
+        const nextX = Math.max(0, Math.min(d.maxXPct, Math.round((candLeftPx / d.cardW) * 1000) / 10));
+        const nextY = Math.max(0, Math.min(d.maxYPx, Math.round(candTopPx)));
         d.latestXPct = nextX;
         d.latestYPx = nextY;
         d.wrap.style.left = `${nextX}%`;
@@ -9503,6 +10174,7 @@ flowchart TD
       if (e && e.pointerId !== undefined && e.pointerId !== activeImageDrag.pointerId) return;
       const d = activeImageDrag;
       activeImageDrag = null;
+      hideSnapGuides();
       d.wrap.classList.remove('inktex-img-dragging');
       imageFloatingToolbar?.classList.remove('inktex-toolbar-dragging');
       if (d.moved) {
@@ -9522,6 +10194,13 @@ flowchart TD
     window.addEventListener('pointerup', finishActiveImageDrag);
     window.addEventListener('pointercancel', finishActiveImageDrag);
     readerCard?.addEventListener('lostpointercapture', finishActiveImageDrag);
+    if (window.visualViewport) {
+      const repositionToolbarOnVp = () => {
+        if (selectedImageKey) positionImageToolbar();
+      };
+      window.visualViewport.addEventListener('resize', repositionToolbarOnVp, { passive: true });
+      window.visualViewport.addEventListener('scroll', repositionToolbarOnVp, { passive: true });
+    }
 
     // Arrow key nudging for selected free-drag image
     document.addEventListener('keydown', (e) => {
@@ -9668,7 +10347,7 @@ flowchart TD
       showToast(nextBorderless ? 'Mode sticker sans bordure activé' : 'Cadre affiché');
     });
 
-    function removeMarkdownImageOccurrence(rawText, imgKey) {
+    function findMarkdownImageOccurrence(rawText, imgKey) {
       if (!rawText || !imgKey) return null;
       let targetOcc = 0;
       let baseKey = imgKey;
@@ -9679,21 +10358,32 @@ flowchart TD
       }
       const isLocal = baseKey.startsWith('local:');
       const targetVal = isLocal ? `inktex-img://${baseKey.slice(6)}` : baseKey.slice(4);
-      const imgMdRe = /!\[[^\]]*\]\(((?:https?:\/\/|inktex-img:\/\/)(?:[^\s()]+|\([^\s()]*\))+)\)/g;
+      const imgMdRe = /!\[([^\]]*)\]\(((?:https?:\/\/|inktex-img:\/\/)(?:[^\s()]+|\([^\s()]*\))+)\)/g;
       let m;
       let seen = 0;
       while ((m = imgMdRe.exec(rawText)) !== null) {
-        if (m[1] === targetVal) {
+        if (m[2] === targetVal) {
           if (seen === targetOcc) {
-            let start = m.index;
-            let end = m.index + m[0].length;
-            const atLineStart = start === 0 || rawText[start - 1] === '\n';
-            const atLineEnd = end >= rawText.length || rawText[end] === '\n';
+            let lineStart = m.index;
+            let lineEnd = m.index + m[0].length;
+            const atLineStart = lineStart === 0 || rawText[lineStart - 1] === '\n';
+            const atLineEnd = lineEnd >= rawText.length || rawText[lineEnd] === '\n';
             if (atLineStart && atLineEnd) {
-              if (end < rawText.length && rawText[end] === '\n') end++;
-              else if (start > 0 && rawText[start - 1] === '\n') start--;
+              if (lineEnd < rawText.length && rawText[lineEnd] === '\n') lineEnd++;
+              else if (lineStart > 0 && rawText[lineStart - 1] === '\n') lineStart--;
             }
-            return { start, end };
+            return {
+              start: m.index,
+              end: m.index + m[0].length,
+              lineStart,
+              lineEnd,
+              altStart: m.index + 2,
+              altEnd: m.index + 2 + m[1].length,
+              currentAlt: m[1],
+              url: m[2],
+              isLocal,
+              localId: isLocal ? baseKey.slice(6) : null
+            };
           }
           seen++;
         }
@@ -9701,16 +10391,148 @@ flowchart TD
       return null;
     }
 
+    function updateMarkdownImageAlt(imgKey, nextAlt) {
+      const cleanAlt = String(nextAlt || '').replace(/\r?\n/g, ' ').replace(/[\[\]]/g, '').trim().slice(0, 240);
+      const occ = findMarkdownImageOccurrence(rawInput?.value || '', imgKey);
+      if (occ && occ.currentAlt !== cleanAlt) {
+        replaceEditorRange(occ.altStart, occ.altEnd, cleanAlt, null, null, true);
+        updateReader(true, false);
+      }
+      if (occ && occ.isLocal && occ.localId && localImageStore.has(occ.localId)) {
+        const entry = localImageStore.get(occ.localId);
+        entry.alt = cleanAlt;
+        saveLocalImageToDb(occ.localId, entry);
+      }
+    }
+
+    function startCaptionEditing(captionEl, imgKey) {
+      if (!captionEl || !imgKey || captionEl.classList.contains('inktex-caption-editing')) return;
+      const st = getImageStyle(imgKey);
+      const initialText = captionEl.textContent || st.caption || '';
+      captionEl.dataset.prevCaption = initialText;
+      captionEl.classList.add('inktex-caption-editing');
+      captionEl.removeAttribute('data-caption-empty');
+      try {
+        captionEl.contentEditable = 'plaintext-only';
+        if (captionEl.contentEditable !== 'plaintext-only') captionEl.contentEditable = 'true';
+      } catch (e) {
+        captionEl.contentEditable = 'true';
+      }
+      captionEl.textContent = initialText;
+      captionEl.focus();
+      try {
+        const range = document.createRange();
+        range.selectNodeContents(captionEl);
+        range.collapse(false);
+        const sel = window.getSelection();
+        if (sel) {
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+      } catch (e) {}
+
+      let finished = false;
+      const cleanup = () => {
+        captionEl.removeEventListener('keydown', onKeyDown);
+        captionEl.removeEventListener('paste', onPaste);
+        captionEl.removeEventListener('blur', onBlur);
+      };
+      const commitEdit = () => {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        const nextText = (captionEl.textContent || '').replace(/\r?\n/g, ' ').replace(/[\[\]]/g, '').trim().slice(0, 240);
+        captionEl.removeAttribute('contenteditable');
+        captionEl.classList.remove('inktex-caption-editing');
+        captionEl.textContent = nextText;
+        if (nextText) captionEl.removeAttribute('data-caption-empty');
+        else captionEl.setAttribute('data-caption-empty', 'true');
+        updateImageStyle(imgKey, { caption: nextText, showCaption: true }, false);
+        const wrap = findImageWrapByKey(imgKey);
+        if (wrap) {
+          wrap.setAttribute('data-img-alt', nextText);
+          const img = wrap.querySelector('img.inktex-img');
+          if (img) img.alt = nextText;
+        }
+        updateMarkdownImageAlt(imgKey, nextText);
+        saveToLocalStorage();
+        if (selectedImageKey === imgKey) {
+          syncImageToolbarUI();
+          positionImageToolbar();
+        }
+      };
+      const cancelEdit = () => {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        const prevText = captionEl.dataset.prevCaption || '';
+        captionEl.removeAttribute('contenteditable');
+        captionEl.classList.remove('inktex-caption-editing');
+        captionEl.textContent = prevText;
+        if (prevText) captionEl.removeAttribute('data-caption-empty');
+        else captionEl.setAttribute('data-caption-empty', 'true');
+        if (selectedImageKey === imgKey) positionImageToolbar();
+      };
+      const onKeyDown = (e) => {
+        e.stopPropagation();
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (e.isComposing || e.keyCode === 229) return;
+          commitEdit();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          cancelEdit();
+        }
+      };
+      const onPaste = (e) => {
+        e.preventDefault();
+        const plain = (e.clipboardData?.getData('text/plain') || '').replace(/\r?\n/g, ' ').trim();
+        if (!plain) return;
+        try {
+          document.execCommand('insertText', false, plain);
+        } catch (err) {
+          captionEl.textContent = (captionEl.textContent || '') + plain;
+        }
+      };
+      const onBlur = () => commitEdit();
+
+      captionEl.addEventListener('keydown', onKeyDown);
+      captionEl.addEventListener('paste', onPaste);
+      captionEl.addEventListener('blur', onBlur);
+    }
+
+    btnImgCaption?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!selectedImageKey) return;
+      const wrap = findImageWrapByKey(selectedImageKey);
+      const cur = getImageStyle(selectedImageKey);
+      const nextShow = !cur.showCaption;
+      const seedCaption = (cur.caption || wrap?.getAttribute('data-img-alt') || '').trim();
+      const updated = updateImageStyle(selectedImageKey, {
+        showCaption: nextShow,
+        caption: seedCaption
+      }, true);
+      if (wrap) applyWrapVisualStyle(wrap, updated);
+      syncImageToolbarUI();
+      positionImageToolbar();
+      saveToLocalStorage();
+      if (nextShow && !seedCaption && wrap) {
+        const capEl = wrap.querySelector('.inktex-img-caption');
+        if (capEl) startCaptionEditing(capEl, selectedImageKey);
+      }
+      showToast(nextShow ? 'Légende activée (cliquez pour modifier)' : 'Légende masquée');
+    });
+
     btnImgDelete?.addEventListener('click', (e) => {
       e.stopPropagation();
       if (!selectedImageKey) return;
-      const bounds = removeMarkdownImageOccurrence(rawInput.value, selectedImageKey);
-      if (!bounds) {
+      const occ = findMarkdownImageOccurrence(rawInput.value, selectedImageKey);
+      if (!occ) {
         showToast('Impossible de localiser le lien image dans l’éditeur');
         return;
       }
       deselectImage();
-      replaceEditorRange(bounds.start, bounds.end, '', bounds.start, bounds.start, true);
+      replaceEditorRange(occ.lineStart, occ.lineEnd, '', occ.lineStart, occ.lineStart, true);
       updateReader(true, false);
       pushHistoryState();
       showToast('Image supprimée (Ctrl+Z pour annuler)');
@@ -9722,6 +10544,7 @@ flowchart TD
     const cropPreviewCanvas = document.getElementById('cropPreviewCanvas');
     const cropBox = document.getElementById('cropBox');
     const cropDimsLabel = document.getElementById('cropDimsLabel');
+    const cropFooterDims = document.getElementById('cropFooterDims');
     const btnCropClose = document.getElementById('btnCropClose');
     const btnCropCancel = document.getElementById('btnCropCancel');
     const btnCropApply = document.getElementById('btnCropApply');
@@ -9767,10 +10590,12 @@ flowchart TD
       cropBox.style.top = `${(y * 100).toFixed(3)}%`;
       cropBox.style.width = `${(w * 100).toFixed(3)}%`;
       cropBox.style.height = `${(h * 100).toFixed(3)}%`;
-      if (cropDimsLabel) {
-        const pxW = Math.max(1, Math.round(w * fullW));
-        const pxH = Math.max(1, Math.round(h * fullH));
-        cropDimsLabel.textContent = `${pxW} × ${pxH} px (${Math.round(w * 100)}% × ${Math.round(h * 100)}%)`;
+      if (cropDimsLabel || cropFooterDims) {
+        const outScale = Math.min(1, 1800 / Math.max(fullW, fullH));
+        const pxW = Math.max(1, Math.round(w * fullW * outScale));
+        const pxH = Math.max(1, Math.round(h * fullH * outScale));
+        if (cropDimsLabel) cropDimsLabel.textContent = `${pxW} × ${pxH} px (${Math.round(w * 100)}% × ${Math.round(h * 100)}%)`;
+        if (cropFooterDims) cropFooterDims.textContent = `${pxW} × ${pxH} px`;
       }
       if (btnCropFlipH) btnCropFlipH.setAttribute('aria-pressed', String(!!cropSession.flipH));
       imageCropModal?.querySelectorAll('.crop-aspect-btn').forEach(b => {
@@ -9862,6 +10687,7 @@ flowchart TD
       if (!sourceUrl) return;
 
       let loadedImg = null;
+      let extUncroppedUrl = '';
       try {
         loadedImg = await new Promise((resolve, reject) => {
           const im = new Image();
@@ -9877,6 +10703,13 @@ flowchart TD
           const pCtx = probe.getContext('2d');
           pCtx.drawImage(loadedImg, 0, 0, 1, 1);
           pCtx.getImageData(0, 0, 1, 1);
+          try {
+            const { canvas: fullOrigCanvas } = renderRotatedFlippedToCanvas(loadedImg, 0, false, 1600);
+            const origCandidate = fullOrigCanvas.toDataURL('image/png');
+            fullOrigCanvas.width = 0;
+            fullOrigCanvas.height = 0;
+            if (SAFE_DATA_IMAGE_RE.test(origCandidate)) extUncroppedUrl = origCandidate;
+          } catch (e) {}
         }
       } catch (err) {
         showToast(kind === 'ext'
@@ -9890,6 +10723,7 @@ flowchart TD
         kind,
         localId,
         entryRef,
+        uncroppedDataUrl: extUncroppedUrl,
         img: loadedImg,
         x: Math.max(0, Math.min(0.9, existingCrop.x ?? 0)),
         y: Math.max(0, Math.min(0.9, existingCrop.y ?? 0)),
@@ -9911,6 +10745,9 @@ flowchart TD
         imageCropModal.showModal();
       } else {
         imageCropModal.setAttribute('open', '');
+      }
+      if (btnCropApply) {
+        try { btnCropApply.focus({ preventScroll: true }); } catch (e) {}
       }
       if (window.lucide) lucide.createIcons({ nodes: [imageCropModal] });
       requestAnimationFrame(() => drawCropStage());
@@ -9998,38 +10835,45 @@ flowchart TD
       if (cropSession.aspect !== null) {
         const imgAspect = cropSession.fullW / cropSession.fullH;
         const normRatio = cropSession.aspect / imgAspect;
-        let nw = x1 - x0;
-        let nh = y1 - y0;
         if (d.mode === 'n' || d.mode === 's') {
-          nw = Math.min(1, Math.max(minW, nh * normRatio));
-          nh = nw / normRatio;
-          const cx = (d.startX + d.startW / 2);
+          const ay = d.mode === 'n' ? (d.startY + d.startH) : d.startY;
+          const cx = d.startX + d.startW / 2;
+          const availH = d.mode === 'n' ? ay : (1 - ay);
+          const maxH = Math.min(availH, 1 / normRatio);
+          let nh = Math.max(minH, Math.min(maxH, y1 - y0));
+          let nw = nh * normRatio;
+          if (nw < minW) {
+            nw = Math.min(1, minW);
+            nh = Math.min(availH, nw / normRatio);
+          }
           x0 = Math.max(0, Math.min(1 - nw, cx - nw / 2));
           x1 = x0 + nw;
-          if (d.mode === 'n') y0 = Math.max(0, y1 - nh);
-          else y1 = Math.min(1, y0 + nh);
+          if (d.mode === 'n') { y0 = ay - nh; y1 = ay; }
+          else { y0 = ay; y1 = ay + nh; }
         } else {
-          nh = Math.min(1, Math.max(minH, nw / normRatio));
-          nw = nh * normRatio;
-          if (d.mode.includes('w')) x0 = Math.max(0, x1 - nw);
-          else x1 = Math.min(1, x0 + nw);
-          if (d.mode.includes('n')) y0 = Math.max(0, y1 - nh);
-          else if (d.mode.includes('s')) y1 = Math.min(1, y0 + nh);
+          const hasW = d.mode.includes('w');
+          const hasN = d.mode.includes('n');
+          const hasS = d.mode.includes('s');
+          const ax = hasW ? (d.startX + d.startW) : d.startX;
+          const availW = hasW ? ax : (1 - ax);
+          const ay = hasN ? (d.startY + d.startH) : (hasS ? d.startY : (d.startY + d.startH / 2));
+          const availH = hasN ? ay : (hasS ? (1 - ay) : 1);
+          const maxW = Math.min(availW, availH * normRatio);
+          let nw = Math.max(minW, Math.min(maxW, x1 - x0));
+          let nh = nw / normRatio;
+          if (nh < minH) {
+            nh = Math.min(availH, minH);
+            nw = Math.min(availW, nh * normRatio);
+            nh = nw / normRatio;
+          }
+          if (hasW) { x0 = ax - nw; x1 = ax; }
+          else { x0 = ax; x1 = ax + nw; }
+          if (hasN) { y0 = ay - nh; y1 = ay; }
+          else if (hasS) { y0 = ay; y1 = ay + nh; }
           else {
-            const cy = d.startY + d.startH / 2;
-            y0 = Math.max(0, Math.min(1 - nh, cy - nh / 2));
+            y0 = Math.max(0, Math.min(1 - nh, ay - nh / 2));
             y1 = y0 + nh;
           }
-        }
-        // Final clamp preserving aspect ratio strictly inside [0, 1]
-        nw = x1 - x0;
-        nh = y1 - y0;
-        if (x0 < 0 || x1 > 1 || y0 < 0 || y1 > 1) {
-          nw = Math.min(nw, 1 - x0, x1);
-          nh = nw / normRatio;
-          if (y0 + nh > 1) { nh = 1 - y0; nw = nh * normRatio; }
-          x1 = x0 + nw;
-          y1 = y0 + nh;
         }
       }
 
@@ -10047,6 +10891,22 @@ flowchart TD
     }
     window.addEventListener('pointerup', finishActiveCropDrag);
     window.addEventListener('pointercancel', finishActiveCropDrag);
+    cropBox?.addEventListener('lostpointercapture', finishActiveCropDrag);
+    imageCropModal?.addEventListener('lostpointercapture', finishActiveCropDrag);
+    window.addEventListener('resize', () => {
+      if (imageCropModal?.open && cropSession) drawCropStage();
+    }, { passive: true });
+    imageCropModal?.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      if (e.isComposing || e.keyCode === 229) return;
+      const activeBtn = document.activeElement?.closest?.('button');
+      if (activeBtn && (activeBtn === btnCropCancel || activeBtn === btnCropClose || activeBtn === btnCropReset)) {
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      btnCropApply?.click();
+    });
 
     imageCropModal?.querySelectorAll('.crop-aspect-btn[data-crop-aspect]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -10148,26 +11008,31 @@ flowchart TD
       if (cropSession.entryRef) {
         cropSession.entryRef.dataUrl = croppedUrl;
         cropSession.entryRef.crop = cropMeta;
+        cropSession.entryRef.naturalWidth = sw;
+        cropSession.entryRef.naturalHeight = sh;
+        if (cropSession.localId) saveLocalImageToDb(cropSession.localId, cropSession.entryRef);
       } else if (cropSession.kind === 'ext') {
         // Store cropped dataUrl directly for CORS-friendly external images in session
         localImageSeq++;
         const newId = String(localImageSeq);
         const origAlt = findImageWrapByKey(targetKey)?.getAttribute('data-img-alt') || `image-${newId}`;
-        localImageStore.set(newId, {
-          originalDataUrl: croppedUrl,
+        const newEntry = {
+          originalDataUrl: cropSession.uncroppedDataUrl || croppedUrl,
           dataUrl: croppedUrl,
           alt: origAlt,
           crop: cropMeta,
           naturalWidth: sw,
           naturalHeight: sh
-        });
-        const bounds = removeMarkdownImageOccurrence(rawInput.value, targetKey);
-        if (bounds) {
+        };
+        localImageStore.set(newId, newEntry);
+        saveLocalImageToDb(newId, newEntry);
+        const occ = findMarkdownImageOccurrence(rawInput.value, targetKey);
+        if (occ) {
           const prevSt = getImageStyle(targetKey);
           const newKey = `local:${newId}`;
           imageStyleStore.set(newKey, { ...prevSt });
           selectedImageKey = newKey;
-          replaceEditorRange(bounds.start, bounds.end, `![${origAlt}](inktex-img://${newId})\n`, bounds.start, bounds.start, true);
+          replaceEditorRange(occ.start, occ.end, `![${origAlt}](inktex-img://${newId})`, occ.start, occ.start, true);
         }
       }
 
@@ -10529,7 +11394,8 @@ flowchart TD
             if (!node || node.nodeType !== 1) return true;
             const cls = node.classList;
             if (!cls) return true;
-            if (cls.contains('katex-mathml') || cls.contains('page-guide-overlay') || cls.contains('inktex-copy-code-btn') || cls.contains('inktex-img-handle') || cls.contains('inktex-img-ui') || cls.contains('inktex-img-free-anchor')) return false;
+            if (cls.contains('katex-mathml') || cls.contains('page-guide-overlay') || cls.contains('inktex-copy-code-btn') || cls.contains('inktex-img-handle') || cls.contains('inktex-img-ui') || cls.contains('inktex-img-free-anchor') || cls.contains('inktex-snap-guides') || cls.contains('inktex-snap-line')) return false;
+            if (cls.contains('inktex-img-caption') && node.getAttribute('data-caption-empty') === 'true') return false;
             if (!includeHeader && (cls.contains('notebook-meta-stamp') || cls.contains('notebook-spiral-holes'))) return false;
             return true;
           },
@@ -10546,8 +11412,12 @@ flowchart TD
             clonedCard.style.transition = 'none';
             clonedCard.style.animation = 'none';
 
-            clonedCard.querySelectorAll('.inktex-img-handle, .inktex-img-ui, .inktex-img-free-anchor').forEach(el => el.remove());
-            clonedCard.querySelectorAll('.inktex-img-selected, .inktex-img-dragging').forEach(el => el.classList.remove('inktex-img-selected', 'inktex-img-dragging'));
+            clonedCard.querySelectorAll('.inktex-img-handle, .inktex-img-ui, .inktex-img-free-anchor, #snapGuidesLayer, .inktex-snap-guides, .inktex-snap-line, .inktex-img-caption[data-caption-empty="true"]').forEach(el => el.remove());
+            clonedCard.querySelectorAll('.inktex-img-selected, .inktex-img-dragging, .inktex-caption-editing').forEach(el => el.classList.remove('inktex-img-selected', 'inktex-img-dragging', 'inktex-caption-editing'));
+            clonedCard.querySelectorAll('.inktex-img-caption').forEach(cap => {
+              cap.removeAttribute('contenteditable');
+              cap.removeAttribute('data-placeholder');
+            });
             clonedCard.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
 
             ['nbSubjectInput', 'nbDateInput'].forEach(inputId => {
@@ -10618,8 +11488,12 @@ flowchart TD
               clonedCard.style.animation = 'none';
 
               // Remove non-visual or screen-reader-only duplicate DOM (prevents html2canvas MathML leaks)
-              clonedCard.querySelectorAll('.katex-mathml, .page-guide-overlay, .inktex-copy-code-btn, .inktex-img-handle, .inktex-img-ui, .inktex-img-free-anchor').forEach(el => el.remove());
-              clonedCard.querySelectorAll('.inktex-img-selected, .inktex-img-dragging').forEach(el => el.classList.remove('inktex-img-selected', 'inktex-img-dragging'));
+              clonedCard.querySelectorAll('.katex-mathml, .page-guide-overlay, .inktex-copy-code-btn, .inktex-img-handle, .inktex-img-ui, .inktex-img-free-anchor, #snapGuidesLayer, .inktex-snap-guides, .inktex-snap-line, .inktex-img-caption[data-caption-empty="true"]').forEach(el => el.remove());
+              clonedCard.querySelectorAll('.inktex-img-selected, .inktex-img-dragging, .inktex-caption-editing').forEach(el => el.classList.remove('inktex-img-selected', 'inktex-img-dragging', 'inktex-caption-editing'));
+              clonedCard.querySelectorAll('.inktex-img-caption').forEach(cap => {
+                cap.removeAttribute('contenteditable');
+                cap.removeAttribute('data-placeholder');
+              });
               if (!includeHeader) {
                 clonedCard.querySelectorAll('.notebook-meta-stamp, .notebook-spiral-holes').forEach(el => el.remove());
               }
@@ -11131,8 +12005,12 @@ flowchart TD
       try {
         const buildSnapshot = () => {
           const clonedOutput = readerOutput.cloneNode(true);
-          clonedOutput.querySelectorAll('.inktex-copy-code-btn, .inktex-img-handle, .inktex-img-ui').forEach(b => b.remove());
-          clonedOutput.querySelectorAll('.inktex-img-selected, .inktex-img-dragging').forEach(el => el.classList.remove('inktex-img-selected', 'inktex-img-dragging'));
+          clonedOutput.querySelectorAll('.inktex-copy-code-btn, .inktex-img-handle, .inktex-img-ui, .inktex-snap-guides, .inktex-snap-line, .inktex-img-caption[data-caption-empty="true"]').forEach(b => b.remove());
+          clonedOutput.querySelectorAll('.inktex-img-selected, .inktex-img-dragging, .inktex-caption-editing').forEach(el => el.classList.remove('inktex-img-selected', 'inktex-img-dragging', 'inktex-caption-editing'));
+          clonedOutput.querySelectorAll('.inktex-img-caption').forEach(cap => {
+            cap.removeAttribute('contenteditable');
+            cap.removeAttribute('data-placeholder');
+          });
           const htmlContent = clonedOutput.innerHTML;
           const plainContent = Array.from(clonedOutput.children).map(el => (el.textContent || '').trim()).filter(Boolean).join('\n\n') || clonedOutput.textContent || rawInput.value;
           return { htmlContent, plainContent };
@@ -11181,8 +12059,12 @@ flowchart TD
 
       const clonedCard = readerCard.cloneNode(true);
       clonedCard.classList.remove('active-recall-on', 'export-hide-header', 'export-flat-pdf', 'export-single-col', 'print-no-bg', 'print-no-header');
-      clonedCard.querySelectorAll('.inktex-img-handle, .inktex-img-ui, .inktex-img-free-anchor').forEach(el => el.remove());
-      clonedCard.querySelectorAll('.inktex-img-selected, .inktex-img-dragging').forEach(el => el.classList.remove('inktex-img-selected', 'inktex-img-dragging'));
+      clonedCard.querySelectorAll('.inktex-img-handle, .inktex-img-ui, .inktex-img-free-anchor, #snapGuidesLayer, .inktex-snap-guides, .inktex-snap-line, .inktex-img-caption[data-caption-empty="true"]').forEach(el => el.remove());
+      clonedCard.querySelectorAll('.inktex-img-selected, .inktex-img-dragging, .inktex-caption-editing').forEach(el => el.classList.remove('inktex-img-selected', 'inktex-img-dragging', 'inktex-caption-editing'));
+      clonedCard.querySelectorAll('.inktex-img-caption').forEach(cap => {
+        cap.removeAttribute('contenteditable');
+        cap.removeAttribute('data-placeholder');
+      });
       clonedCard.querySelectorAll('img.inktex-img').forEach(img => img.removeAttribute('loading'));
       if (!includeBg) {
         if (clonedCard.classList.contains('theme-dark')) {
@@ -11235,7 +12117,7 @@ ${hasCodeBlocks ? '  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/a
     }
     body { margin: 0; padding: 2rem 1rem; background: ${includeBg ? '#0a0b0e' : '#f1f5f9'}; display: flex; justify-content: center; }
     .reader-card { max-width: ${maxW}px; width: 100%; padding: 3rem; border-radius: 1rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.28); }
-    .inktex-copy-code-btn, .page-guide-overlay, .inktex-img-handle, .inktex-img-ui, .inktex-img-free-anchor { display: none !important; }
+    .inktex-copy-code-btn, .page-guide-overlay, .inktex-img-handle, .inktex-img-ui, .inktex-img-free-anchor, #snapGuidesLayer, .inktex-snap-guides, .inktex-snap-line, .inktex-img-caption[data-caption-empty="true"] { display: none !important; }
   </style>
 </head>
 <body>
@@ -12008,12 +12890,31 @@ ${texLines.join('\n')}
       if (!restored) {
         rawInput.value = DEFAULT_SHOWCASE_TEXT;
       }
+      collectReferencedLocalImageIds();
+      let idbAlreadyHydrated = false;
+      const idbHydrationPromise = typeof loadAllLocalImagesFromDb === 'function'
+        ? loadAllLocalImagesFromDb().then((count) => { idbAlreadyHydrated = true; return count; })
+        : Promise.resolve(0);
+      if (rawInput.value.includes('inktex-img://')) {
+        await Promise.race([idbHydrationPromise, new Promise(resolve => setTimeout(() => resolve(0), 1200))]);
+      }
       const loadedShared = await tryLoadSharedFromHash();
       if (!loadedShared) {
         updateReader(false);
         pushHistoryState();
         updateCursorLineCol();
       }
+      const idbWaitWasIncomplete = !idbAlreadyHydrated;
+      idbHydrationPromise.then((loadedCount) => {
+        if (idbWaitWasIncomplete && loadedCount > 0 && rawInput.value.includes('inktex-img://')) {
+          lastRenderedHtml = null;
+          imageStyleVersion++;
+          updateReader(false, false);
+        }
+        if (!isViewingSharedNote && typeof pruneOrphanedLocalImagesInDb === 'function') {
+          pruneOrphanedLocalImagesInDb();
+        }
+      }).catch(() => {});
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => scheduleInlineMathConstrain()).catch(() => {});
       }
